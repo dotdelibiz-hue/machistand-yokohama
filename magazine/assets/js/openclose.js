@@ -42,19 +42,36 @@
 
   function label(it) { return TYPE[it.type] + (it.planned ? "予定" : ""); }
 
+  // 写真（it.photo）。photoKind: "image" は実写ではないイメージ画像（業種に近い写真の再利用）→ alt と画像上に「※イメージ画像」
+  // photoKind: "press" はプレスリリースの写真 → 本文の確認欄に提供元クレジット（photoCredit の文言そのまま）と出典リンク（photoCredit / photoSourceUrl）
+  // window.MS_IMG は preview.html（単体プレビュー）が埋め込む画像の data URI 表（公開サイトでは未定義）
+  function photoFigure(it) {
+    var isImage = it.photoKind === "image";
+    var alt = (it.photoAlt || it.name) + (isImage ? "（イメージ画像）" : "");
+    var src = (typeof window !== "undefined" && window.MS_IMG && window.MS_IMG[it.photo]) || it.photo;
+    return '<figure class="ph r-11 photo' + (it.photoKind === "press" ? " is-press" : "") + '"><img src="' + esc(src) + '" alt="' + esc(alt) + '" width="900" height="675" loading="lazy" decoding="async"' +
+      (it.photoPos ? ' class="' + esc(it.photoPos) + '"' : "") + ">" +
+      (isImage ? '<figcaption class="img-note">※イメージ画像</figcaption>' : "") + "</figure>";
+  }
+  function pressCredit(it) {
+    if (it.photoKind !== "press" || !it.photoCredit) return "";
+    return '<p class="img-credit">' + esc(it.photoCredit) +
+      (it.photoSourceUrl ? '<a href="' + esc(it.photoSourceUrl) + '" target="_blank" rel="noopener">出典</a>' : "") + "</p>";
+  }
+
   function item(it) {
     var badges = '<span class="oc-badge is-' + it.type + '">' + label(it) + "</span>";
     var sample = it.sample ? '<span class="badge is-sample">サンプル（要差し替え）</span>' : "";
     var second = it.secondary ? '<span class="badge is-sample">二次情報</span>' : "";
     var src = it.sourceUrl ? '／<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">出典</a>' : "";
     return '<li class="oc-item is-' + it.type + '" id="' + esc(it.id) + '" data-type="' + it.type + '">' +
-      '<div class="ph r-11" role="img" aria-label="写真差し替え枠">被写体：' + esc(it.photoNote || "店舗外観（1:1）") + "</div>" +
+      (it.photo ? photoFigure(it) : '<div class="ph r-11" role="img" aria-label="写真差し替え枠">被写体：' + esc(it.photoNote || "店舗外観（1:1）") + "</div>") +
       '<div class="oc-body"' + (it.sample ? " data-nosnippet" : "") + ">" +
       '<p class="oc-meta">' + badges + '<time datetime="' + esc(it.date) + '">' + dateLabel(it.date) + "</time>" +
       '<span class="oc-area">' + esc(it.area) + "</span></p>" +
       "<h3>" + esc(it.name) + "</h3>" +
       '<p class="oc-note">' + esc(it.note) + "</p>" +
-      '<p class="oc-src">' + sample + second + "確認：" + esc(it.source) + (it.checkedAt ? "（" + esc(it.checkedAt.replace(/-/g, ".")) + "）" : "") + src + "</p>" +
+      '<p class="oc-src">' + sample + second + "確認：" + esc(it.source) + (it.checkedAt ? "（" + esc(it.checkedAt.replace(/-/g, ".")) + "）" : "") + src + "</p>" + pressCredit(it) +
       "</div></li>";
   }
 

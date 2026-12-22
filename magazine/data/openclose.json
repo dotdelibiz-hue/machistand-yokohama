@@ -1,6 +1,6 @@
 {
   "meta": {
-    "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/openclose.json。こちらの変更は他都市に入らない）。このファイルを差し替えるだけで、トップの速報欄と /magazine/open-close/ の一覧が更新される。運用ルールは docs/editorial-ops.md §開店・閉店速報。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。status=confirmed のものだけ画面に出る。unconfirmed（タレコミ段階・未確認）は画面に出さない。source=確認方法、sourceUrl=出典URL（画面に「出典」リンクとして出る）、checkedAt=確認日。secondary=true は二次情報（公式発表を未確認）で、画面に「二次情報」と出し、日付は「予定」表記にする。topBalance=true でトップの速報欄を開店・閉店交互に並べる。",
+    "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/openclose.json。こちらの変更は他都市に入らない）。このファイルを差し替えるだけで、トップの速報欄と /magazine/open-close/ の一覧が更新される。運用ルールは docs/editorial-ops.md §開店・閉店速報。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。status=confirmed のものだけ画面に出る。unconfirmed（タレコミ段階・未確認）は画面に出さない。source=確認方法、sourceUrl=出典URL（画面に「出典」リンクとして出る）、checkedAt=確認日。secondary=true は二次情報（公式発表を未確認）で、画面に「二次情報」と出し、日付は「予定」表記にする。topBalance=true でトップの速報欄を開店・閉店交互に並べる。 写真：photo・photoKind・photoAlt・photoPos は events.json と同じ。プレス画像がある店はそれを使い、無い店は業種に近いイメージ画像（photoKind: \"image\"）を再利用し、画面に「※イメージ画像」を表示する。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。",
     "label": "2026年12月 第4週",
     "updated": "2026-12-22",
     "topBalance": true
@@ -20,7 +20,12 @@
       "source": "運営会社のニュースリリース（掲載サイト）",
       "sourceUrl": "https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS4=7128890",
       "checkedAt": "2026-12-22",
-      "photoNote": "ショールームの外観（看板が読める正面・1:1）"
+      "photoNote": "ショールームの外観（看板が読める正面・1:1）",
+      "photo": "/magazine/assets/img/thumbs/press/vehiclefun.jpg",
+      "photoKind": "press",
+      "photoAlt": "ビークルファンの電動ミニカー3台と電動スクーター1台が海沿いの広場に並ぶ様子",
+      "photoCredit": "画像：株式会社ビークルファン（プレスリリースより）",
+      "photoSourceUrl": "https://news.infoseek.co.jp/article/prtimes_000000031_000169344/"
     },
     {
       "id": "oc-dohyo-kakureiho-tsurumi",
@@ -36,7 +41,11 @@
       "source": "店主の公式ブログでの発表（開店閉店情報サイト経由で確認）",
       "sourceUrl": "https://yokohama.meguridoko.com/list/",
       "checkedAt": "2026-12-22",
-      "photoNote": "国技館風の店舗外観（1:1）"
+      "photoNote": "国技館風の店舗外観（1:1）",
+      "photo": "/magazine/assets/img/thumbs/kitchen-car-festival.webp",
+      "photoKind": "image",
+      "photoAlt": "キッチンカーが並ぶフードイベントの様子",
+      "photoPos": "op-l"
     },
     {
       "id": "oc-uni-coffee-minamisaiwai",
@@ -52,7 +61,12 @@
       "source": "運営会社のプレスリリース（PR TIMES）",
       "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000131.000084389.html",
       "checkedAt": "2026-12-22",
-      "photoNote": "店頭と看板（店名が読める正面・1:1）"
+      "photoNote": "店頭と看板（店名が読める正面・1:1）",
+      "photo": "/magazine/assets/img/thumbs/press/uni-coffee.jpg",
+      "photoKind": "press",
+      "photoAlt": "UNI COFFEE ROASTERY 横浜南幸の店内：木枠のカウンターにエスプレッソマシンとメニューボード",
+      "photoCredit": "画像：株式会社GRACE（プレスリリースより）",
+      "photoSourceUrl": "https://prtimes.jp/main/html/rd/p/000000131.000084389.html"
     },
     {
       "id": "oc-dashi-okume-bayquarter",
@@ -68,7 +82,12 @@
       "source": "開店閉店情報サイトの掲載",
       "sourceUrl": "https://yokohama.meguridoko.com/list/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店頭の売り場（店名が読める正面・1:1）"
+      "photoNote": "店頭の売り場（店名が読める正面・1:1）",
+      "photo": "/magazine/assets/img/thumbs/press/okume.jpg",
+      "photoKind": "press",
+      "photoAlt": "だし尾粂の売り場：煮干しや干ししいたけ、節などのだし素材が量り売りの棚に並ぶ",
+      "photoCredit": "画像：株式会社尾粂（プレスリリースより）",
+      "photoSourceUrl": "https://prtimes.jp/main/html/rd/p/000000010.000112694.html"
     },
     {
       "id": "oc-maruki-kamiooka",
@@ -84,7 +103,10 @@
       "source": "開店閉店情報サイトの掲載",
       "sourceUrl": "https://yokohama.meguridoko.com/list/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗外観（看板が読める正面・1:1）"
+      "photoNote": "店舗外観（看板が読める正面・1:1）",
+      "photo": "/magazine/assets/img/thumbs/kitchen-car-festival.webp",
+      "photoKind": "image",
+      "photoAlt": "キッチンカーが並ぶフードイベントの様子"
     },
     {
       "id": "oc-ruffcutters-yokohama",
@@ -100,7 +122,11 @@
       "source": "開店閉店情報サイトの掲載",
       "sourceUrl": "https://yokohama.meguridoko.com/list/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗外観（看板が読める正面・1:1）"
+      "photoNote": "店舗外観（看板が読める正面・1:1）",
+      "photo": "/magazine/assets/img/thumbs/yokohama-illumination.webp",
+      "photoKind": "image",
+      "photoAlt": "夜景とイルミネーションに彩られた港の遊歩道",
+      "photoPos": "op-l"
     },
     {
       "id": "oc-guris-kitchen-mitakedai",
@@ -116,7 +142,11 @@
       "source": "店頭掲示（地域ニュースサイトが確認）",
       "sourceUrl": "https://yokohamamidori-aoba.goguynet.jp/2026/12/06/guris-kitchen-close/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店頭の告知（文字が読める寄り・1:1）"
+      "photoNote": "店頭の告知（文字が読める寄り・1:1）",
+      "photo": "/magazine/assets/img/thumbs/kitchen-car-festival.webp",
+      "photoKind": "image",
+      "photoAlt": "キッチンカーが並ぶフードイベントの様子",
+      "photoPos": "op-r"
     },
     {
       "id": "oc-delifrance-bayquarter",
@@ -133,7 +163,11 @@
       "source": "SNSの閉店情報アカウントの投稿（二次情報）",
       "sourceUrl": "https://www.threads.com/@heiten_kanagawa/post/DhL-rgdE7dD",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗外観（落ち着いたトーンで・1:1）"
+      "photoNote": "店舗外観（落ち着いたトーンで・1:1）",
+      "photo": "/magazine/assets/img/thumbs/christmas-market.webp",
+      "photoKind": "image",
+      "photoAlt": "クリスマスツリーと木の屋台が並ぶクリスマスマーケット",
+      "photoPos": "op-b"
     },
     {
       "id": "oc-toriyoshi-ichigao",
@@ -149,7 +183,11 @@
       "source": "地域ニュースサイトの掲載",
       "sourceUrl": "https://yokohamamidori-aoba.goguynet.jp/2026/12/16/toriyoshi-ichigao/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗外観（落ち着いたトーンで・1:1）"
+      "photoNote": "店舗外観（落ち着いたトーンで・1:1）",
+      "photo": "/magazine/assets/img/thumbs/kitchen-car-festival.webp",
+      "photoKind": "image",
+      "photoAlt": "キッチンカーが並ぶフードイベントの様子",
+      "photoPos": "op-t"
     },
     {
       "id": "oc-beauty-beast-cafe-yamashita",
@@ -165,7 +203,10 @@
       "source": "運営会社の発表（掲載サイト）",
       "sourceUrl": "https://chiba-style.com/shop/47773/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗入口（落ち着いたトーンで・1:1）"
+      "photoNote": "店舗入口（落ち着いたトーンで・1:1）",
+      "photo": "/magazine/assets/img/thumbs/christmas-market.webp",
+      "photoKind": "image",
+      "photoAlt": "クリスマスツリーと木の屋台が並ぶクリスマスマーケット"
     },
     {
       "id": "oc-gashapon-minatomirai-tokyu-square",
@@ -181,7 +222,10 @@
       "source": "公式店舗ページのお知らせ（開店閉店情報サイト経由で確認）",
       "sourceUrl": "https://yokohama.meguridoko.com/list/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗外観（落ち着いたトーンで・1:1）"
+      "photoNote": "店舗外観（落ち着いたトーンで・1:1）",
+      "photo": "/magazine/assets/img/thumbs/yokohama-illumination.webp",
+      "photoKind": "image",
+      "photoAlt": "夜景とイルミネーションに彩られた港の遊歩道"
     },
     {
       "id": "oc-llbean-yokohama",
@@ -197,7 +241,11 @@
       "source": "公式サイトの発表（開店閉店情報サイト経由で確認）",
       "sourceUrl": "https://yokohama.meguridoko.com/list/",
       "checkedAt": "2026-12-22",
-      "photoNote": "店舗外観（落ち着いたトーンで・1:1）"
+      "photoNote": "店舗外観（落ち着いたトーンで・1:1）",
+      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
+      "photoKind": "image",
+      "photoAlt": "冬野菜が並ぶマルシェの売り場",
+      "photoPos": "op-t"
     }
   ]
 }

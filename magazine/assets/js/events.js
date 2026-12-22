@@ -52,6 +52,23 @@
     return { p: s || {}, until: false };
   }
 
+  // 写真（ev.photo）。photoKind: "image" は実写ではないイメージ画像 → alt と画像上に「※イメージ画像」を明記
+  // photoKind: "press" はプレスリリースの写真・キービジュアル → 提供元クレジット（photoCredit の文言そのまま）と出典リンクを本文の出典欄に表示（photoCredit / photoSourceUrl。日付バッジと重ならないよう写真の外に置く）
+  // window.MS_IMG は preview.html（単体プレビュー）が埋め込む画像の data URI 表（公開サイトでは未定義）
+  function photoFigure(ev, cls) {
+    var isImage = ev.photoKind === "image";
+    var alt = (ev.photoAlt || ev.name) + (isImage ? "（イメージ画像）" : "");
+    var src = (typeof window !== "undefined" && window.MS_IMG && window.MS_IMG[ev.photo]) || ev.photo;
+    return '<figure class="' + cls + ' photo' + (ev.photoKind === "press" ? " is-press" : "") + '"><img src="' + esc(src) + '" alt="' + esc(alt) + '" width="900" height="675" loading="lazy" decoding="async"' +
+      (ev.photoPos ? ' class="' + esc(ev.photoPos) + '"' : "") + ">" +
+      (isImage ? '<figcaption class="img-note">※イメージ画像</figcaption>' : "") + "</figure>";
+  }
+  function pressCredit(it) {
+    if (it.photoKind !== "press" || !it.photoCredit) return "";
+    return '<p class="img-credit">' + esc(it.photoCredit) +
+      (it.photoSourceUrl ? '<a href="' + esc(it.photoSourceUrl) + '" target="_blank" rel="noopener">出典</a>' : "") + "</p>";
+  }
+
   function card(ev, meta) {
     var bd = badgeDate(ev, meta);
     var p = bd.p;
@@ -61,9 +78,7 @@
     if (ev.sample) badges += '<span class="badge is-sample">サンプル（要差し替え）</span>';
     var tags = (ev.tags || []).map(function (t) { return '<li><span class="tag">#' + esc(t) + "</span></li>"; }).join("");
 
-    var photo = ev.photo
-      ? '<img src="' + esc(ev.photo) + '" alt="' + esc(ev.name) + '" width="800" height="600" loading="lazy" decoding="async">'
-      : '<div class="ph" role="img" aria-label="写真差し替え枠">被写体：' + esc(ev.photoNote || "現場写真（4:3）") + "</div>";
+    var photo = ev.photo ? photoFigure(ev, "ph") : '<div class="ph" role="img" aria-label="写真差し替え枠">被写体：' + esc(ev.photoNote || "現場写真（4:3）") + "</div>";
 
     var org = "";
     if (ev.organizer) {
@@ -93,7 +108,7 @@
       "<dl><dt>日時</dt><dd>" + when + "</dd>" +
       "<dt>場所</dt><dd>" + esc(ev.area) + "／" + esc(ev.venue) + "</dd>" +
       "<dt>料金</dt><dd>" + esc(ev.price) + "</dd></dl>" +
-      "<p>" + esc(ev.summary) + "</p>" + org + link + "</div></li>";
+      "<p>" + esc(ev.summary) + "</p>" + org + link + pressCredit(ev) + "</div></li>";
   }
 
   /* ---------- 構造化データ（schema.org/Event） ---------- */
@@ -118,7 +133,8 @@
         }
       },
       description: ev.summary,
-      image: [ev.photo ? (ev.photo.indexOf("http") === 0 ? ev.photo : SITE + ev.photo) : SITE + "/assets/img/og-default.png"]
+      // イメージ画像（実写ではない）はイベントの写真として構造化データに出さない
+      image: [ev.photo && ev.photoKind !== "image" ? (ev.photo.indexOf("http") === 0 ? ev.photo : SITE.replace(/\/magazine$/, "") + ev.photo) : SITE + "/assets/img/og-default.png"]
     };
     if (ev.organizer) o.organizer = { "@type": "Organization", name: ev.organizer.name };   // 主催者が出典に明記なし（null）なら出さない
     if (ev.organizer && ev.organizer.isOperator) o.organizer["@id"] = SITE + "/#organization";

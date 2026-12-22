@@ -151,6 +151,30 @@ a.tag.is-core:hover { background: var(--navy); color: #fff; }
 .ph.r-169 { aspect-ratio: 16 / 9; }
 .ph.r-1610 { aspect-ratio: 16 / 10; }
 .ph.r-916 { aspect-ratio: 9 / 16; }
+/* 写真を入れた枠（横浜版。<figure class="ph … photo">）。比率は .ph と同じ規則に従い、写真は枠いっぱいに切り抜く */
+figure.ph.photo { display: block; margin: 0; padding: 0; border: 0; background: var(--ph); overflow: hidden; }
+figure.ph.photo::before { content: none; }
+.ph.photo img, .ev-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 切り抜き位置（同じ写真の使い回しを単調にしない） */
+.op-l { object-position: 15% 50%; }
+.op-r { object-position: 85% 50%; }
+.op-t { object-position: 50% 15%; }
+.op-b { object-position: 50% 85%; }
+.op-bl { object-position: 10% 90%; }
+/* 実写ではない画像の注記（※イメージ画像） */
+.img-note {
+  position: absolute; right: 4px; bottom: 4px; margin: 0;
+  background: rgba(20, 28, 40, .72); color: #fff; font-size: 10px; line-height: 1.6;
+  padding: 0 6px; border-radius: 4px; white-space: nowrap; pointer-events: none;
+}
+.news .img-note, .oc-item .img-note { right: 2px; bottom: 2px; font-size: 8px; padding: 0 3px; }
+/* プレス画像のクレジット＋出典リンク（写真の直下。カードのリンクの外に置く） */
+.img-credit { margin: 4px 0 0; font-size: 11px; line-height: 1.5; color: var(--mute); overflow-wrap: anywhere; }
+.img-credit a { margin-left: 4px; color: inherit; }
+.slide { display: flex; flex-direction: column; }
+.slide > a { flex: 1 1 auto; height: auto; }
+.slide > .img-credit { padding: 0 4px; }
+.news > li > .img-credit { margin: -6px 12px 0; padding: 0 0 10px 96px; }
 
 /* ---------- ヒーロー：大きな写真カードの記事スライダー ---------- */
 .hero { padding: 16px 0 8px; }
@@ -415,6 +439,7 @@ main.wrap .band { border-radius: var(--radius); }
 .oc-item[hidden] { display: none; }
 .oc-item .ph { aspect-ratio: 1 / 1; border-radius: 8px; font-size: 9px; padding: 18px 4px 4px; }
 .oc-item .ph::before { top: 4px; left: 6px; font-size: 8px; }
+.oc-item.is-close .ph.photo img { filter: saturate(.35); }   /* 閉店は落ち着いたトーン */
 .oc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 13px; }
 .oc-meta time { font-weight: 700; }
 .oc-area { color: var(--mute); }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/events.json。こちらの変更は他都市に入らない）。毎週この1ファイルを差し替える。運用手順は docs/editorial-ops.md。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。url=出典、officialUrl=公式サイト（出典と別にある場合）、checkedAt=確認日。出典にない料金・出店数・主催者は書かない（organizer=null は主催者が出典に明記されていないもの）。dateText は会期・時間帯が日ごとに違うときの日時表記。",
+    "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/events.json。こちらの変更は他都市に入らない）。毎週この1ファイルを差し替える。運用手順は docs/editorial-ops.md。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。url=出典、officialUrl=公式サイト（出典と別にある場合）、checkedAt=確認日。出典にない料金・出店数・主催者は書かない（organizer=null は主催者が出典に明記されていないもの）。dateText は会期・時間帯が日ごとに違うときの日時表記。 写真：photo（画像パス）・photoKind（\"image\"=実写ではないイメージ画像。カードに「※イメージ画像」を表示し、Event構造化データの画像には使わない／\"real\"=実写）・photoAlt（代替テキスト。イメージ画像なら末尾に（イメージ画像）を自動付与）・photoPos（切り抜き位置クラス op-l/op-r/op-t/op-b/op-bl）。実写に差し替えたら photoKind を \"real\" にする。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。",
     "weekLabel": "2026年12月26日（土）・27日（日）",
     "weekStart": "2026-12-26",
     "weekEnd": "2026-12-27",
@@ -33,8 +33,13 @@
         "name": "SCRAP",
         "isOperator": false
       },
-      "photo": null,
-      "photoNote": "キッチンカーの並びと会場入口（4:3）"
+      "photoNote": "キッチンカーの並びと会場入口（4:3）",
+      "photo": "/magazine/assets/img/thumbs/press/scrap-christmas.jpg",
+      "photoKind": "press",
+      "photoAlt": "リアル脱出ゲーム『終わらないクリスマスからの脱出』のキービジュアル（クリスマスツリーとサンタクロースの後ろ姿）",
+      "photoPos": "op-t",
+      "photoCredit": "画像：株式会社SCRAP（プレスリリースより）",
+      "photoSourceUrl": "https://news.infoseek.co.jp/article/atpress_653179/"
     },
     {
       "id": "riverside-ebiimo-marche",
@@ -57,8 +62,11 @@
       "url": "https://resemom.jp/release/prtimes/20261216/240668.html",
       "checkedAt": "2026-12-22",
       "organizer": null,
-      "photo": null,
-      "photoNote": "海老芋と冬野菜が並ぶ売り場（4:3）"
+      "photoNote": "海老芋と冬野菜が並ぶ売り場（4:3）",
+      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
+      "photoKind": "image",
+      "photoAlt": "冬野菜が並ぶマルシェの売り場",
+      "photoPos": "op-bl"
     },
     {
       "id": "gumyoji-hashi-ichiba",
@@ -81,8 +89,11 @@
       "url": "https://www.instagram.com/p/DhMsq0_yqAi/",
       "checkedAt": "2026-12-22",
       "organizer": null,
-      "photo": null,
-      "photoNote": "橋の上に並ぶ出店と商店街のアーケード（4:3）"
+      "photoNote": "橋の上に並ぶ出店と商店街のアーケード（4:3）",
+      "photo": "/magazine/assets/img/thumbs/kitchen-car-festival.webp",
+      "photoKind": "image",
+      "photoAlt": "キッチンカーが並ぶフードイベントの様子",
+      "photoPos": "op-r"
     },
     {
       "id": "minatomirai-farmers-asaichi",
@@ -104,8 +115,11 @@
       "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/nochi/nou-guide/nou-eventcalendar.html",
       "checkedAt": "2026-12-22",
       "organizer": null,
-      "photo": null,
-      "photoNote": "朝市の売り場と買い物客の手元（4:3）"
+      "photoNote": "朝市の売り場と買い物客の手元（4:3）",
+      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
+      "photoKind": "image",
+      "photoAlt": "冬野菜が並ぶマルシェの売り場",
+      "photoPos": "op-r"
     },
     {
       "id": "chubu-shimin-asaichi-hodogaya",
@@ -127,8 +141,11 @@
       "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/nochi/nou-guide/nou-eventcalendar.html",
       "checkedAt": "2026-12-22",
       "organizer": null,
-      "photo": null,
-      "photoNote": "噴水広場の朝市の様子（4:3）"
+      "photoNote": "噴水広場の朝市の様子（4:3）",
+      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
+      "photoKind": "image",
+      "photoAlt": "冬野菜が並ぶマルシェの売り場",
+      "photoPos": "op-t"
     },
     {
       "id": "yorunoyo-2026",
@@ -151,8 +168,12 @@
       "url": "https://www.tokyu.co.jp/area/yokohama/article/arti-01M9HRMG9WD99T31D8W0W0P6F7/",
       "checkedAt": "2026-12-22",
       "organizer": null,
-      "photo": null,
-      "photoNote": "夜の大さん橋・山下公園の景色（4:3）"
+      "photoNote": "夜の大さん橋・山下公園の景色（4:3）",
+      "photo": "/magazine/assets/img/thumbs/press/yorunoyo.jpg",
+      "photoKind": "press",
+      "photoAlt": "ヨルノヨの夜景演出：夜のビル街を背に、階段状の広場一面に色とりどりの光の映像が投影されている",
+      "photoCredit": "画像：THE YOKOHAMA ILLUMINATION・ヨルノヨ実行委員会（プレスリリースより）",
+      "photoSourceUrl": "https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT000009A000190230"
     },
     {
       "id": "christmas-market-akarenga",
@@ -174,8 +195,12 @@
       "url": "https://www.tokyu.co.jp/area/yokohama/article/arti-01M9HRMG9WD99T31D8W0W0P6F7/",
       "checkedAt": "2026-12-22",
       "organizer": null,
-      "photo": null,
-      "photoNote": "赤レンガ倉庫を背にしたマーケットの夜景（4:3）"
+      "photoNote": "赤レンガ倉庫を背にしたマーケットの夜景（4:3）",
+      "photo": "/magazine/assets/img/thumbs/press/akarenga-tree.jpg",
+      "photoKind": "press",
+      "photoAlt": "Christmas Market in 横浜赤レンガ倉庫：電飾で輝く大きなクリスマスツリーと、ツリーの前で記念撮影する来場者",
+      "photoCredit": "画像：株式会社横浜赤レンガ（プレスリリースより）",
+      "photoSourceUrl": "https://prtimes.jp/main/html/rd/p/000000242.000023251.html"
     }
   ]
 }
