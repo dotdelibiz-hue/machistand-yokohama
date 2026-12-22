@@ -1,0 +1,5 @@
+# yokohama.pavilitas.co.jp — ホスト直下に置く（robots.txt はホストのルートでしか効かない）
+User-agent: *
+Allow: /
+
+Sitemap: https://yokohama.pavilitas.co.jp/magazine/sitemap.xml
