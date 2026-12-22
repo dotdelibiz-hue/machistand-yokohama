@@ -4,6 +4,8 @@
  *   data-openclose="list" … 一覧ページ（全件＋開店／閉店の絞り込み）
  * 表示するのは status="confirmed"（公式発表・現地確認・店舗への直接確認で裏付け済み）のみ。
  * status="unconfirmed"（タレコミ段階）は画面に出さない＝未確認情報を速報として断定しない。
+ * 実データの任意項目: sourceUrl=出典URL（「出典」リンクを出す）、secondary=true=二次情報（「二次情報」バッジ）。
+ * meta.topBalance=true ならトップの速報欄を開店・閉店の交互に並べる（閉店予定ばかりが上に来ないように）。
  * preview.html では window.MS_OPENCLOSE_DATA に openclose.json を埋め込み、fetch せずに描画する。
  * Node から require して visibleItems() を検証に使えるよう UMD 形式。
  */
@@ -14,7 +16,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var DATA_URL = "/machistand-yokohama/magazine/data/openclose.json";
+  var DATA_URL = "/magazine/data/openclose.json";
   var WEEK = ["日", "月", "火", "水", "木", "金", "土"];
   var TYPE = { open: "開店", close: "閉店" };
 
@@ -43,6 +45,8 @@
   function item(it) {
     var badges = '<span class="oc-badge is-' + it.type + '">' + label(it) + "</span>";
     var sample = it.sample ? '<span class="badge is-sample">サンプル（要差し替え）</span>' : "";
+    var second = it.secondary ? '<span class="badge is-sample">二次情報</span>' : "";
+    var src = it.sourceUrl ? '／<a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">出典</a>' : "";
     return '<li class="oc-item is-' + it.type + '" id="' + esc(it.id) + '" data-type="' + it.type + '">' +
       '<div class="ph r-11" role="img" aria-label="写真差し替え枠">被写体：' + esc(it.photoNote || "店舗外観（1:1）") + "</div>" +
       '<div class="oc-body"' + (it.sample ? " data-nosnippet" : "") + ">" +
@@ -50,7 +54,7 @@
       '<span class="oc-area">' + esc(it.area) + "</span></p>" +
       "<h3>" + esc(it.name) + "</h3>" +
       '<p class="oc-note">' + esc(it.note) + "</p>" +
-      '<p class="oc-src">' + sample + "確認：" + esc(it.source) + (it.checkedAt ? "（" + esc(it.checkedAt.replace(/-/g, ".")) + "）" : "") + "</p>" +
+      '<p class="oc-src">' + sample + second + "確認：" + esc(it.source) + (it.checkedAt ? "（" + esc(it.checkedAt.replace(/-/g, ".")) + "）" : "") + src + "</p>" +
       "</div></li>";
   }
 
@@ -70,7 +74,15 @@
     document.querySelectorAll("[data-oc-label]").forEach(function (n) { n.textContent = (data.meta && data.meta.label) || ""; });
   }
 
-  function renderTop(el, list) {
+  // 開店・閉店を交互に（片方が尽きたら残りを順に）
+  function balanced(list) {
+    var o = list.filter(function (it) { return it.type === "open"; }), c = list.filter(function (it) { return it.type === "close"; }), out = [];
+    while (o.length || c.length) { if (o.length) out.push(o.shift()); if (c.length) out.push(c.shift()); }
+    return out;
+  }
+
+  function renderTop(el, list, data) {
+    if (data && data.meta && data.meta.topBalance) list = balanced(list);
     el.innerHTML = list.slice(0, 6).map(item).join("") || '<li class="oc-empty">今週の開店・閉店情報は確認中です。</li>';
   }
 
@@ -115,7 +127,7 @@
         fillMeta(data, list);
         targets.forEach(function (el) {
           if (el.getAttribute("data-openclose") === "list") renderList(el, list);
-          else renderTop(el, list);
+          else renderTop(el, list, data);
         });
       })
       .catch(function () {
@@ -123,5 +135,5 @@
       });
   }
 
-  return { init: init, visibleItems: visibleItems, item: item, label: label };
+  return { init: init, visibleItems: visibleItems, item: item, label: label, balanced: balanced };
 });

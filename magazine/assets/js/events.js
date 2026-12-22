@@ -3,6 +3,9 @@
  *   data-events="weekend" … 日付別に全件＋フィルタ（今週末カレンダー）
  *   data-events="pick"    … pick=true のみ（トップの厳選）
  * Event構造化データは sample=false のイベントのみ出力（meta.emitSampleSchema=true で検証用に出力）。
+ * 実データの任意項目: url=出典（画面に「出典」リンク＋checkedAt=確認日）、officialUrl=公式サイト、
+ *   dateText=日時の表記（会期もの・日ごとに時間が違うもの）、organizer=null（主催者が出典に明記なし→表示・構造化データとも出さない）。
+ *   meta.weekStart より前に始まる会期ものは「開催中」、weekStart より前に終わるものは「今週末の前に終了」の見出しにまとめる。
  * preview.html では window.MS_EVENTS_DATA に events.json を埋め込み、fetch せずに描画する。
  * Node から require して buildEventGraph() を検証に使えるよう UMD 形式。
  */
@@ -14,7 +17,7 @@
   "use strict";
 
   var SITE = "https://yokohama.pavilitas.co.jp/magazine"; // 公開URL（/magazine/ 配下）。末尾スラッシュなし
-  var DATA_URL = "/machistand-yokohama/magazine/data/events.json";
+  var DATA_URL = "/magazine/data/events.json";
   var WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 
   function esc(s) {
@@ -40,8 +43,18 @@
     return t;
   }
 
-  function card(ev) {
-    var p = parts(ev.startDate) || {};
+  function domain(u) { var m = /^https?:\/\/(?:www\.)?([^\/?#]+)/.exec(u || ""); return m ? m[1] : u; }
+
+  // 今週末より前に始まる会期もの：日付バッジは終了日（「〜12/30」）で出す
+  function badgeDate(ev, meta) {
+    var s = parts(ev.startDate), e = parts(ev.endDate);
+    if (meta && meta.weekStart && s && e && s.date < meta.weekStart) return { p: e, until: true };
+    return { p: s || {}, until: false };
+  }
+
+  function card(ev, meta) {
+    var bd = badgeDate(ev, meta);
+    var p = bd.p;
     var wcls = p.wd === 0 ? " is-sun" : p.wd === 6 ? " is-sat" : "";
     var badges = "";
     if (ev.organizer && ev.organizer.isOperator) badges += '<span class="badge is-own">運営会社主催</span>';
@@ -58,18 +71,26 @@
         ? '<p class="org"><strong>主催：' + esc(ev.organizer.name) + "</strong>（当メディア「まちスタンド横浜」の運営会社です）</p>"
         : '<p class="org">主催：' + esc(ev.organizer.name) + "</p>";
     }
-    var link = ev.url
-      ? '<p class="small"><a href="' + esc(ev.url) + '" target="_blank" rel="noopener">公式情報を見る</a></p>'
-      : '<p class="small mute">公式URL：未登録</p>';
+    var link;
+    if (ev.url && !ev.sample) {
+      link = '<p class="small ev-src">出典：<a href="' + esc(ev.url) + '" target="_blank" rel="noopener">' + esc(domain(ev.url)) + "</a>" +
+        (ev.officialUrl ? '／<a href="' + esc(ev.officialUrl) + '" target="_blank" rel="noopener">公式サイト</a>' : "") +
+        (ev.checkedAt ? "（" + esc(ev.checkedAt.replace(/-/g, ".")) + "確認）" : "") + "</p>";
+    } else {
+      link = ev.url
+        ? '<p class="small"><a href="' + esc(ev.url) + '" target="_blank" rel="noopener">公式情報を見る</a></p>'
+        : '<p class="small mute">公式URL：未登録</p>';
+    }
+    var when = ev.dateText ? esc(ev.dateText) : (p.m ? p.m + "月" + p.d + "日（" + WEEK[p.wd] + "）" : "") + " " + esc(timeRange(ev));
 
     return '<li class="ev" id="' + esc(ev.id) + '" data-tags="' + esc((ev.tags || []).join(",")) + '">' +
       '<div class="ev-photo">' + photo +
-      '<div class="ev-date" aria-hidden="true"><span class="m">' + (p.m || "") + '月</span><span class="d">' + (p.d || "") +
+      '<div class="ev-date" aria-hidden="true"><span class="m">' + (bd.until ? "〜" : "") + (p.m || "") + '月</span><span class="d">' + (p.d || "") +
       '</span><span class="w' + wcls + '">' + (WEEK[p.wd] || "") + "</span></div></div>" +
       '<div class="ev-body"' + (ev.sample ? " data-nosnippet" : "") + ">" + (badges ? "<div>" + badges + "</div>" : "") +
       (tags ? '<ul class="tags">' + tags + "</ul>" : "") +
       "<h3>" + esc(ev.name) + "</h3>" +
-      "<dl><dt>日時</dt><dd>" + (p.m ? p.m + "月" + p.d + "日（" + WEEK[p.wd] + "）" : "") + " " + esc(timeRange(ev)) + "</dd>" +
+      "<dl><dt>日時</dt><dd>" + when + "</dd>" +
       "<dt>場所</dt><dd>" + esc(ev.area) + "／" + esc(ev.venue) + "</dd>" +
       "<dt>料金</dt><dd>" + esc(ev.price) + "</dd></dl>" +
       "<p>" + esc(ev.summary) + "</p>" + org + link + "</div></li>";
@@ -97,9 +118,9 @@
         }
       },
       description: ev.summary,
-      image: [ev.photo ? (ev.photo.indexOf("http") === 0 ? ev.photo : SITE + ev.photo) : SITE + "/assets/img/og-default.png"],
-      organizer: { "@type": "Organization", name: ev.organizer ? ev.organizer.name : "" }
+      image: [ev.photo ? (ev.photo.indexOf("http") === 0 ? ev.photo : SITE + ev.photo) : SITE + "/assets/img/og-default.png"]
     };
+    if (ev.organizer) o.organizer = { "@type": "Organization", name: ev.organizer.name };   // 主催者が出典に明記なし（null）なら出さない
     if (ev.organizer && ev.organizer.isOperator) o.organizer["@id"] = SITE + "/#organization";
     if (ev.url) o.url = ev.url;
     if (ev.isFree) {
@@ -125,23 +146,42 @@
   }
 
   /* ---------- 描画 ---------- */
-  function byDate(events) {
-    var g = {};
-    events.slice().sort(function (a, b) { return a.startDate < b.startDate ? -1 : 1; }).forEach(function (ev) {
-      var k = (parts(ev.startDate) || {}).date || "未定";
-      (g[k] = g[k] || []).push(ev);
+  // 日付ごとにまとめる。meta.weekStart より前に始まるものは「開催中（会期もの）」「今週末の前に終了」に分ける
+  function byDate(events, meta) {
+    var ws = meta && meta.weekStart;
+    var g = {}, order = [];
+    function put(k, ev) { if (!g[k]) { g[k] = []; order.push(k); } g[k].push(ev); }
+    var sorted = events.slice().sort(function (a, b) { return a.startDate < b.startDate ? -1 : 1; });
+    var ongoing = [], ended = [], dated = [];
+    sorted.forEach(function (ev) {
+      var s = parts(ev.startDate), e = parts(ev.endDate);
+      if (ws && s && s.date < ws) ((e && e.date >= ws) ? ongoing : ended).push(ev);
+      else dated.push(ev);
     });
-    return g;
+    dated.forEach(function (ev) { put((parts(ev.startDate) || {}).date || "未定", ev); });
+    ongoing.forEach(function (ev) { put("ongoing", ev); });
+    ended.forEach(function (ev) { put("ended", ev); });
+    return { groups: g, order: order };
+  }
+
+  function dayHead(k, list) {
+    if (k === "ongoing") return { w: "会期", t: "開催中のイベント（今週末も開催）" };
+    if (k === "ended") {
+      var e = parts(list[0].endDate) || {};
+      return { w: "終了", t: "今週末の前に終了（" + (e.m ? e.m + "月" + e.d + "日（" + WEEK[e.wd] + "）まで" : "日付は各イベント参照") + "）" };
+    }
+    var p = parts(k + "T00:00");
+    return { w: p ? WEEK[p.wd] : "", t: (p ? p.m + "月" + p.d + "日" : k) + "のイベント" };
   }
 
   function renderWeekend(el, data) {
-    var groups = byDate(data.events || []);
+    var by = byDate(data.events || [], data.meta);
     var html = "";
-    Object.keys(groups).forEach(function (k) {
-      var p = parts(k + "T00:00");
-      html += '<section class="day" data-day="' + k + '"><h2 class="day-h"><span class="w">' + (p ? WEEK[p.wd] : "") +
-        '</span><span class="t">' + (p ? p.m + "月" + p.d + "日" : k) + "のイベント</span></h2>" +
-        '<ul class="ev-list">' + groups[k].map(card).join("") + "</ul></section>";
+    by.order.forEach(function (k) {
+      var list = by.groups[k], h = dayHead(k, list);
+      html += '<section class="day" data-day="' + k + '"><h2 class="day-h"><span class="w">' + h.w +
+        '</span><span class="t">' + h.t + "</span></h2>" +
+        '<ul class="ev-list">' + list.map(function (ev) { return card(ev, data.meta); }).join("") + "</ul></section>";
     });
     el.innerHTML = html || "<p>今週末の掲載イベントは準備中です。</p>";
 
@@ -186,7 +226,7 @@
 
   function renderPick(el, data) {
     var list = (data.events || []).filter(function (ev) { return ev.pick; }).slice(0, 3);
-    el.innerHTML = list.map(card).join("") || "<li>今週末の厳選イベントは準備中です。</li>";
+    el.innerHTML = list.map(function (ev) { return card(ev, data.meta); }).join("") || "<li>今週末の厳選イベントは準備中です。</li>";
   }
 
   function fillMeta(data) {
