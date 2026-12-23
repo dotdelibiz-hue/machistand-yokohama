@@ -103,8 +103,14 @@
     el.innerHTML = list.slice(0, 6).map(item).join("") || '<li class="oc-empty">今週の開店・閉店情報は確認中です。</li>';
   }
 
+  // 一覧ページのHTML（新しい順の全件）。ブラウザの描画と、ビルド時の静的HTML書き出し
+  // （tools/static-lists.mjs → open-close/index.html の <!-- static:openclose --> 区間）の両方で使う
+  function listHTML(list) {
+    return list.map(item).join("") || '<li class="oc-empty">現在掲載中の開店・閉店情報はありません。</li>';
+  }
+
   function renderList(el, list) {
-    el.innerHTML = list.map(item).join("") || '<li class="oc-empty">現在掲載中の開店・閉店情報はありません。</li>';
+    el.innerHTML = listHTML(list);
     var box = document.querySelector("[data-oc-filter]");
     var shown = document.querySelector("[data-oc-shown]");
     function apply(type) {
@@ -152,5 +158,5 @@
       });
   }
 
-  return { init: init, visibleItems: visibleItems, item: item, label: label, balanced: balanced };
+  return { init: init, visibleItems: visibleItems, item: item, label: label, balanced: balanced, listHTML: listHTML, counts: counts };
 });

@@ -410,6 +410,8 @@ main.wrap .band { border-radius: var(--radius); }
 .foot-cities ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .foot-cities a { text-decoration: none; }
 .foot-cities a[aria-current="true"] { color: var(--yellow); font-weight: 700; }
+.foot-cities .is-soon { opacity: .6; }
+.foot-cities-note { margin: 6px 0 0; font-size: .8rem; opacity: .75; }
 /* 記事末の関連リンク（同じカテゴリ・同じエリア） */
 .related { margin: 28px 0 16px; padding: 16px; border: 2px solid var(--line); border-radius: 12px; }
 .related h2 { margin-top: 0; }
@@ -449,6 +451,8 @@ main.wrap .band { border-radius: var(--radius); }
 .oc-src a, .ev-src a { overflow-wrap: anywhere; }   /* 出典リンク（実データ） */
 .oc-empty { padding: 12px; color: var(--mute); }
 .oc-tip { background: var(--cream); border-radius: var(--radius); padding: 16px; }
+.soon-box { background: #fff; border: 2px dashed var(--line, #ddd); border-radius: var(--radius); padding: 16px; }
+.soon-box > p { margin-top: 0; }
 .oc-entry { margin: 16px 0 24px; }
 .oc-entry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .tbl-wrap { overflow-x: auto; }

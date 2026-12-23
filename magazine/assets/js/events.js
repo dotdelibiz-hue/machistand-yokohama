@@ -190,7 +190,9 @@
     return { w: p ? WEEK[p.wd] : "", t: (p ? p.m + "月" + p.d + "日" : k) + "のイベント" };
   }
 
-  function renderWeekend(el, data) {
+  // 今週末カレンダーの一覧HTML（日付ごとの section）。ブラウザの描画と、ビルド時の静的HTML書き出し
+  // （tools/static-lists.mjs → weekend/index.html の <!-- static:events --> 区間）の両方で使う＝JSなしでも同じ一覧が見える
+  function weekendHTML(data) {
     var by = byDate(data.events || [], data.meta);
     var html = "";
     by.order.forEach(function (k) {
@@ -199,7 +201,11 @@
         '</span><span class="t">' + h.t + "</span></h2>" +
         '<ul class="ev-list">' + list.map(function (ev) { return card(ev, data.meta); }).join("") + "</ul></section>";
     });
-    el.innerHTML = html || "<p>今週末の掲載イベントは準備中です。</p>";
+    return html || "<p>今週末の掲載イベントは準備中です。</p>";
+  }
+
+  function renderWeekend(el, data) {
+    el.innerHTML = weekendHTML(data);   // 静的HTMLと同じ内容で描き直す（preview.html では画像を data URI に差し替えるため）
 
     // タグフィルタ
     var fbox = document.querySelector("[data-filters]");
@@ -251,6 +257,10 @@
   }
 
   function injectLD(data) {
+    // ビルド時に静的なEvent構造化データ（ItemList）を書き出し済みなら二重に出さない
+    var has = false;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (n) { if (n.textContent.indexOf('"ItemList"') >= 0) has = true; });
+    if (has) return;
     var g = buildEventGraph(data);
     if (!g["@graph"][0].itemListElement.length) return; // サンプルのみの週は出力しない
     var s = document.createElement("script");
@@ -278,5 +288,5 @@
       });
   }
 
-  return { init: init, buildEventGraph: buildEventGraph, eventLD: eventLD, parts: parts, card: card };
+  return { init: init, buildEventGraph: buildEventGraph, eventLD: eventLD, parts: parts, card: card, weekendHTML: weekendHTML };
 });
