@@ -128,6 +128,17 @@ a.tag.is-core:hover { background: var(--navy); color: #fff; }
 @media (min-width: 760px) { .promo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .promo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .promo .is-oc a { background: var(--open); color: var(--ink); }
+/* スマホ（〜759px）は2×2グリッド：短い見出しだけ表示し、補足文は省略（長い見出しはスクリーンリーダー用に残す） */
+.promo .t-short { display: none; }
+@media (max-width: 759px) {
+  .promo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promo a { position: relative; min-height: 64px; padding: 10px 8px 10px 12px; gap: 0 4px; }
+  .promo a b { font-size: 15px; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .promo a::after { font-size: 20px; }
+  .promo .kicker-s, .promo a small { display: none; }
+  .promo .t-short { display: inline; }
+  .promo .t-long { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
 
 /* ---------- パンくず ---------- */
 .crumbs { font-size: 12px; padding: 10px var(--gap); color: var(--mute); max-width: var(--max); margin: 0 auto; }
@@ -453,6 +464,8 @@ main.wrap .band { border-radius: var(--radius); }
 .oc-tip { background: var(--cream); border-radius: var(--radius); padding: 16px; }
 .soon-box { background: #fff; border: 2px dashed var(--line, #ddd); border-radius: var(--radius); padding: 16px; }
 .soon-box > p { margin-top: 0; }
+.stalls-go { background: #fff; border: 2px solid var(--navy); border-radius: var(--radius); padding: 16px; margin: 16px 0; display: grid; gap: 12px; }
+.stalls-go .btn { font-size: 18px; padding: 16px 20px; }
 .oc-entry { margin: 16px 0 24px; }
 .oc-entry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .tbl-wrap { overflow-x: auto; }
