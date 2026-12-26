@@ -69,6 +69,39 @@
       (it.photoSourceUrl ? '<a href="' + esc(it.photoSourceUrl) + '" target="_blank" rel="noopener">出典</a>' : "") + "</p>";
   }
 
+  // 写真のない催しは、AI画像ではなく図案（assets/img/zu/）で示す。photoKind が "image" の古いデータも図案に置き換える
+  var ZU = [[/キッチンカー/, "kitchencar"], [/朝市|魚|水産/, "asaichi"], [/クリスマス/, "tree"], [/イルミ|夜/, "light"], [/マルシェ|市場|商店街/, "marche"]];
+  function zu(ev) {
+    var t = (ev.tags || []).join(" ") + " " + ev.name, hit = "machi";
+    ZU.some(function (z) { if (z[0].test(t)) { hit = z[1]; return true; } return false; });
+    return '<figure class="ph is-zu"><img src="/magazine/assets/img/zu/' + hit + '.svg" alt="" width="96" height="96" loading="lazy"></figure>';
+  }
+
+  // 今日（JST）と、立て看板に出す週末。データの週が過ぎたら次の土日に送る
+  function today() { return new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); }
+  function weekend(meta, now) {
+    var a = meta.weekStart, b = meta.weekEnd;
+    if (b < now) {
+      var d = new Date(now + "T00:00Z"), add = (6 - d.getUTCDay() + 7) % 7;
+      if (d.getUTCDay() === 0) add = -1;
+      d.setUTCDate(d.getUTCDate() + add); a = d.toISOString().slice(0, 10);
+      d.setUTCDate(d.getUTCDate() + 1); b = d.toISOString().slice(0, 10);
+    }
+    return [a, b];
+  }
+  function on(ev, day) { return ev.startDate.slice(0, 10) <= day && (ev.endDate || ev.startDate).slice(0, 10) >= day; }
+  function boardHTML(data, now) {
+    return weekend(data.meta, now).map(function (day) {
+      var p = parts(day), list = (data.events || []).filter(function (ev) { return on(ev, day); });
+      list.sort(function (a, b) { return (a.endDate.slice(0, 10) > a.startDate.slice(0, 10)) - (b.endDate.slice(0, 10) > b.startDate.slice(0, 10)); });
+      return '<li class="dayb' + (p.wd === 0 ? " is-sun" : "") + (day < now ? " is-past" : "") + '"><p class="dayb-n"><b>' + p.d + "</b><span>" + WEEK[p.wd] + '</span><span class="visually-hidden">' + p.m + "月" + p.d + "日</span></p><ul>" +
+        (list.slice(0, 3).map(function (ev) {
+          var one = ev.startDate.slice(0, 10) === ev.endDate.slice(0, 10);
+          return '<li><a href="/magazine/weekend/#' + esc(ev.id) + '"><b>' + esc(ev.name) + "</b><small>" + (one && parts(ev.startDate).time ? esc(timeRange(ev)) + " " : "") + esc(ev.area) + "</small></a></li>";
+        }).join("") || '<li><a href="/magazine/weekend/"><b>木曜の更新で並びます</b></a></li>') + "</ul></li>";
+    }).join("");
+  }
+
   function card(ev, meta) {
     var bd = badgeDate(ev, meta);
     var p = bd.p;
@@ -78,7 +111,7 @@
     if (ev.sample) badges += '<span class="badge is-sample">サンプル（要差し替え）</span>';
     var tags = (ev.tags || []).map(function (t) { return '<li><span class="tag">#' + esc(t) + "</span></li>"; }).join("");
 
-    var photo = ev.photo ? photoFigure(ev, "ph") : '<div class="ph" role="img" aria-label="写真差し替え枠">被写体：' + esc(ev.photoNote || "現場写真（4:3）") + "</div>";
+    var photo = ev.photo && ev.photoKind !== "image" ? photoFigure(ev, "ph") : zu(ev);
 
     var org = "";
     if (ev.organizer) {
@@ -134,7 +167,7 @@
       },
       description: ev.summary,
       // イメージ画像（実写ではない）はイベントの写真として構造化データに出さない
-      image: [ev.photo && ev.photoKind !== "image" ? (ev.photo.indexOf("http") === 0 ? ev.photo : SITE.replace(/\/magazine$/, "") + ev.photo) : SITE + "/assets/img/og-default.png"]
+      image: [ev.photo && ev.photoKind !== "image" ? (ev.photo.indexOf("http") === 0 ? ev.photo : SITE.replace(/\/magazine$/, "") + ev.photo) : SITE + "/assets/img/og-yokohama.jpg"]
     };
     if (ev.organizer) o.organizer = { "@type": "Organization", name: ev.organizer.name };   // 主催者が出典に明記なし（null）なら出さない
     if (ev.organizer && ev.organizer.isOperator) o.organizer["@id"] = SITE + "/#organization";
@@ -247,8 +280,9 @@
   }
 
   function renderPick(el, data) {
-    var list = (data.events || []).filter(function (ev) { return ev.pick; }).slice(0, 3);
-    el.innerHTML = list.map(function (ev) { return card(ev, data.meta); }).join("") || "<li>今週末の厳選イベントは準備中です。</li>";
+    var now = today(), list = (data.events || []).filter(function (ev) { return ev.pick && ev.endDate.slice(0, 10) >= now; }).slice(0, 3);
+    el.innerHTML = list.map(function (ev) { return card(ev, data.meta); }).join("");
+    var sec = el.closest("section"); if (sec) sec.hidden = !list.length;   // 週末が過ぎたら次の更新まで欄ごとしまう
   }
 
   function fillMeta(data) {
@@ -280,13 +314,16 @@
         fillMeta(data);
         targets.forEach(function (el) {
           if (el.getAttribute("data-events") === "weekend") { renderWeekend(el, data); injectLD(data); }
+          else if (el.getAttribute("data-events") === "board") el.innerHTML = boardHTML(data, today());
           else renderPick(el, data);
         });
+        if (window.MSCredits) window.MSCredits();
+        var h = location.hash && document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView();
       })
       .catch(function () {
-        targets.forEach(function (el) { el.innerHTML = '<p class="notice">イベント情報を読み込めませんでした。時間をおいて再読み込みしてください。</p>'; });
+        targets.forEach(function (el) { if (!el.querySelector(".ev, .dayb")) el.innerHTML = '<p class="notice">イベント情報を読み込めませんでした。時間をおいて再読み込みしてください。</p>'; });
       });
   }
 
-  return { init: init, buildEventGraph: buildEventGraph, eventLD: eventLD, parts: parts, card: card, weekendHTML: weekendHTML };
+  return { init: init, buildEventGraph: buildEventGraph, eventLD: eventLD, parts: parts, card: card, boardHTML: boardHTML, weekendHTML: weekendHTML };
 });

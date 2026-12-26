@@ -1,89 +1,38 @@
-/* まちスタンド横浜 — トップの記事スライダー・新着カテゴリタブ・件数表示（素のJS・依存なし）
- * [data-slider] … CSSの scroll-snap で横に送るトラック。JSはドット・矢印・自動送りを足すだけ。
- *                 JSが無くてもスワイプ／スクロールで全スライドを見られる。
- * [data-list-count="x"] … [data-list="x"] の項目数を表示（新着の件数を手で数え直さない）。
+/* まちスタンド横浜 トップの新着一覧（素のJS・依存なし）
+ * [data-list="x"] の先頭を大きく出し、7件目からは「もっと見る」でしまう。[data-tabs="x"] は data-cat での絞り込み。
+ * 記事を足すときは <ul data-list="news"> の先頭に <li> を1つ入れるだけでよい。JSが無いときは全件が並ぶ。
  */
 (function () {
   "use strict";
-
-  document.querySelectorAll("[data-list-count]").forEach(function (n) {
-    var list = document.querySelector('[data-list="' + n.getAttribute("data-list-count") + '"]');
-    if (list) n.textContent = list.children.length;
-  });
-
-  // [data-tabs="x"] … [data-list="x"] の項目を data-cat で絞り込むカテゴリタブ。
-  // JSが無いときはタブ自体を出さず（hidden のまま）、全件を表示する。
   document.querySelectorAll("[data-tabs]").forEach(function (tabs) {
     var list = document.querySelector('[data-list="' + tabs.getAttribute("data-tabs") + '"]');
     if (!list) return;
+    var items = Array.prototype.slice.call(list.children), LIMIT = 7, open = false, cat = "";
     var btns = tabs.querySelectorAll("button[data-cat]");
+    var more = document.createElement("button");
+    more.type = "button"; more.className = "btn news-more";
+    list.after(more);
+    // 題名の頭の「横浜イベント速報｜」は札と同じ意味なので、一覧では省いて中身を先に見せる
+    items.forEach(function (li) {
+      var h = li.querySelector("h3");
+      if (h) h.textContent = h.textContent.replace(/^横浜(イベント速報|市 開店速報|市 開店・閉店速報)｜/, "");
+    });
+    function draw() {
+      var hit = items.filter(function (li) { var ok = !cat || li.getAttribute("data-cat") === cat; li.hidden = !ok; return ok; });
+      items.forEach(function (li) { li.classList.remove("is-top", "is-more"); });
+      hit.forEach(function (li, i) { li.classList.toggle("is-top", i === 0); li.classList.toggle("is-more", !open && i >= LIMIT); });
+      more.hidden = open || hit.length <= LIMIT;
+      more.textContent = "ほかの" + (hit.length - LIMIT) + "本も見る";
+    }
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
-        var cat = b.getAttribute("data-cat");
+        cat = b.getAttribute("data-cat"); open = false;
         btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        Array.prototype.forEach.call(list.children, function (li) {
-          li.hidden = !!cat && li.getAttribute("data-cat") !== cat;
-        });
+        draw();
       });
     });
+    more.addEventListener("click", function () { open = true; draw(); });
     tabs.hidden = false;
-  });
-
-  document.querySelectorAll("[data-slider]").forEach(function (root) {
-    var track = root.querySelector("[data-slides]");
-    var ctrl = root.querySelector("[data-slider-ctrl]");
-    var dotsBox = root.querySelector("[data-dots]");
-    if (!track || !ctrl || !dotsBox) return;
-    var slides = Array.prototype.slice.call(track.children);
-    if (slides.length < 2) return;
-    var current = 0, timer = null;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    slides.forEach(function (s, i) {
-      s.setAttribute("aria-roledescription", "スライド");
-      s.setAttribute("aria-label", (i + 1) + " / " + slides.length);
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", (i + 1) + "枚目を表示");
-      b.addEventListener("click", function () { go(i); stop(); });
-      li.appendChild(b);
-      dotsBox.appendChild(li);
-    });
-    var dots = dotsBox.querySelectorAll("button");
-    ctrl.hidden = false;
-
-    function go(i) {
-      current = (i + slides.length) % slides.length;
-      track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || 0), behavior: reduce ? "auto" : "smooth" });
-      mark();
-    }
-    function mark() {
-      dots.forEach(function (d, i) { d.setAttribute("aria-current", i === current ? "true" : "false"); });
-    }
-    // 手でスワイプしたときも現在位置を追従
-    var raf = 0;
-    track.addEventListener("scroll", function () {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        var x = track.scrollLeft, best = 0, bestD = Infinity;
-        slides.forEach(function (s, i) {
-          var d = Math.abs(s.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || 0) - x);
-          if (d < bestD) { bestD = d; best = i; }
-        });
-        current = best; mark();
-      });
-    }, { passive: true });
-
-    root.querySelector("[data-prev]").addEventListener("click", function () { go(current - 1); stop(); });
-    root.querySelector("[data-next]").addEventListener("click", function () { go(current + 1); stop(); });
-
-    function start() { if (!reduce && !timer) timer = setInterval(function () { go(current + 1); }, 6000); }
-    function stop() { clearInterval(timer); timer = null; }
-    root.addEventListener("pointerdown", stop);
-    root.addEventListener("focusin", stop);
-    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : null; });
-    mark();
-    start();
+    draw();
   });
 })();
