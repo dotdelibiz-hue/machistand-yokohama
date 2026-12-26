@@ -25,7 +25,8 @@
    "photoKind": "press",
    "photoAlt": "OWNDAYS コレットマーレ店の店舗イメージ（OWNDAYSのロゴとメガネの陳列棚）",
    "photoCredit": "画像：株式会社オンデーズ（プレスリリースより）",
-   "photoSourceUrl": "https://www.sankei.com/pressrelease/prtimes/LHHCBR6CSNIMDGRWCGCCFLTAGA/"
+   "photoSourceUrl": "https://www.sankei.com/pressrelease/prtimes/LHHCBR6CSNIMDGRWCGCCFLTAGA/",
+   "fact": "桜木町駅から徒歩1分"
   },
   {
    "id": "oc-ippinko-tanmen-hakuraku",
@@ -46,7 +47,8 @@
    "photoKind": "press",
    "photoAlt": "横濱一品香 タンメン専門店 白楽店の店頭（横濱タンメンの看板とのれん）",
    "photoCredit": "画像：株式会社一品香（プレスリリースより）",
-   "photoSourceUrl": "https://mainichikirei.jp/prtimes/article/20261223prt00m100000715a.html"
+   "photoSourceUrl": "https://mainichikirei.jp/prtimes/article/20261223prt00m100000715a.html",
+   "fact": "朝2時まで"
   },
   {
    "id": "oc-motsuhachi-yokohama",
@@ -67,7 +69,8 @@
    "photoKind": "press",
    "photoAlt": "もつ八の濃厚白みそ 黒毛和牛もつ鍋",
    "photoCredit": "画像：株式会社富士達（プレスリリースより）",
-   "photoSourceUrl": "https://mantan-web.jp/prtimes/article/20261223prt00m200001081a.html"
+   "photoSourceUrl": "https://mantan-web.jp/prtimes/article/20261223prt00m200001081a.html",
+   "fact": "28日からプレオープン"
   },
   {
    "id": "oc-kappasushi-aeon-mitsukyo",
@@ -109,7 +112,8 @@
    "photoKind": "press",
    "photoAlt": "ビークルファンの電動ミニカー3台と電動スクーター1台が海沿いの広場に並ぶ様子",
    "photoCredit": "画像：株式会社ビークルファン（プレスリリースより）",
-   "photoSourceUrl": "https://news.infoseek.co.jp/article/prtimes_000000031_000169344/"
+   "photoSourceUrl": "https://news.infoseek.co.jp/article/prtimes_000000031_000169344/",
+   "fact": "県内初"
   },
   {
    "id": "oc-dohyo-kakureiho-tsurumi",
@@ -125,7 +129,8 @@
    "source": "店主の公式ブログでの発表（開店閉店情報サイト経由で確認）",
    "sourceUrl": "https://yokohama.meguridoko.com/list/",
    "checkedAt": "2026-12-22",
-   "photoNote": "国技館風の店舗外観（1:1）"
+   "photoNote": "国技館風の店舗外観（1:1）",
+   "fact": "国技館ふうの店構え"
   },
   {
    "id": "oc-uni-coffee-minamisaiwai",
@@ -215,7 +220,8 @@
    "source": "店頭掲示（地域ニュースサイトが確認）",
    "sourceUrl": "https://yokohamamidori-aoba.goguynet.jp/2026/12/06/guris-kitchen-close/",
    "checkedAt": "2026-12-22",
-   "photoNote": "店頭の告知（文字が読める寄り・1:1）"
+   "photoNote": "店頭の告知（文字が読める寄り・1:1）",
+   "fact": "犬と通える洋食店"
   },
   {
    "id": "oc-delifrance-bayquarter",
@@ -248,7 +254,8 @@
    "source": "地域ニュースサイトの掲載",
    "sourceUrl": "https://yokohamamidori-aoba.goguynet.jp/2026/12/16/toriyoshi-ichigao/",
    "checkedAt": "2026-12-22",
-   "photoNote": "店舗外観（落ち着いたトーンで・1:1）"
+   "photoNote": "店舗外観（落ち着いたトーンで・1:1）",
+   "fact": "創業50年"
   },
   {
    "id": "oc-beauty-beast-cafe-yamashita",
@@ -264,7 +271,8 @@
    "source": "運営会社の発表（掲載サイト）",
    "sourceUrl": "https://chiba-style.com/shop/47773/",
    "checkedAt": "2026-12-22",
-   "photoNote": "店舗入口（落ち着いたトーンで・1:1）"
+   "photoNote": "店舗入口（落ち着いたトーンで・1:1）",
+   "fact": "2016年から10年"
   },
   {
    "id": "oc-gashapon-minatomirai-tokyu-square",
@@ -296,7 +304,8 @@
    "source": "公式サイトの発表（開店閉店情報サイト経由で確認）",
    "sourceUrl": "https://yokohama.meguridoko.com/list/",
    "checkedAt": "2026-12-22",
-   "photoNote": "店舗外観（落ち着いたトーンで・1:1）"
+   "photoNote": "店舗外観（落ち着いたトーンで・1:1）",
+   "fact": "閉店セール中"
   }
  ]
 }
