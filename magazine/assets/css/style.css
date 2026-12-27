@@ -424,6 +424,19 @@ main.wrap .band { border-radius: var(--radius); }
 .foot-cities .is-soon { opacity: .6; }
 .foot-cities-note { margin: 6px 0 0; font-size: .8rem; opacity: .75; }
 /* 記事末の関連リンク（同じカテゴリ・同じエリア） */
+/* 追記29：週末カレンダー「これからの横浜イベント」（開催日順の内部リンク集） */
+.up-jump { margin: 0 0 12px; font-weight: 700; }
+.up-jump a { display: inline-block; padding: 10px 0; }
+.upcoming .lead-s { font-size: 14px; color: var(--mute); margin: 0 0 8px; }
+.up-h { font-size: 16px; margin: 18px 0 8px; padding-left: 10px; border-left: 5px solid var(--navy); }
+.up-h small { font-size: 12px; color: var(--mute); margin-left: 8px; font-weight: 400; }
+.up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.up-list a { display: grid; gap: 2px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; min-height: 44px; }
+.up-list a:hover, .up-list a:focus-visible { border-color: var(--navy); }
+.up-t { font-weight: 700; overflow-wrap: anywhere; }
+.up-d { font-size: 14px; color: var(--navy); font-weight: 700; }
+.up-a { font-size: 13px; color: var(--mute); overflow-wrap: anywhere; }
+@media (min-width: 760px) { .up-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .related { margin: 28px 0 16px; padding: 16px; border: 2px solid var(--line); border-radius: 12px; }
 .related h2 { margin-top: 0; }
 .related h3 { font-size: 15px; margin: 14px 0 6px; }
