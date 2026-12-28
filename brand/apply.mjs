@@ -6,10 +6,10 @@ import { createRequire } from 'node:module';
 const ROOT = path.join(import.meta.dirname, '..'), require = createRequire(import.meta.url);
 const EV = require('../magazine/assets/js/events.js'), OC = require('../magazine/assets/js/openclose.js');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), json = f => JSON.parse(read(f));
-const V = '20261228a'; // CSS・JSを変えたら日付を上げる（ブラウザに残った古いファイルを使わせない）
+const V = '20261229a'; // CSS・JSを変えたら日付を上げる（ブラウザに残った古いファイルを使わせない）
 const now = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const TOP = require('../magazine/assets/js/site.js'), ART = json('brand/art.json');
-const TAGLINE = ART.tagline, inline = f => read(f).trim().replace(/^<svg /, '<svg role="img" aria-label="まちスタンド横浜" ').replace(' aria-hidden="true"', '');
+const TAGLINE = ART.tagline, inline = f => read(f).trim().replace(/^<svg /, '<svg role="img" aria-label="まちスタイル横浜" ').replace(' aria-hidden="true"', '');
 const strip = t => t.replace(/<[^>]+>/g, '');
 
 const ST = 'https://stalls.pavilitas.co.jp/" target="_blank" rel="noopener';
@@ -55,7 +55,7 @@ const footer = `<footer class="ft">
    <li><a href="${ST}">出店者募集</a></li>
    <li><a href="/magazine/vendors/">出店者の取材</a></li>
    <li><a href="/magazine/kininaru/">現地調査</a></li>
-   <li><a href="/magazine/about/">まちスタンド横浜について</a></li>
+   <li><a href="/magazine/about/">まちスタイル横浜について</a></li>
    <li><a href="/magazine/about/#contact">お問い合わせ</a></li>
    <li><a href="/magazine/about/#privacy">プライバシーポリシー</a></li>
    <li><a href="/magazine/stalls/" data-ext="line">LINEで受け取る</a></li>
@@ -64,7 +64,7 @@ const footer = `<footer class="ft">
   ${cities}
   <address>運営：<a href="https://pavilitas.co.jp/">Pavilitas株式会社</a>（フェス・イベント主催会社）／神奈川県横浜市神奈川区栄町2-1</address>
   <p class="foot-more"><a href="https://bread.pavilitas.co.jp/magazine/">パンびより</a><a href="https://taiwan.pavilitas.co.jp/magazine/">台湾びより</a><a href="https://sake.pavilitas.co.jp/magazine/">さかずき</a><a href="https://local.pavilitas.co.jp/magazine/">地方創生総合研究所</a><a href="https://one.pavilitas.co.jp/">PRESS ONE</a></p>
-  <p class="copyright">© まちスタンド横浜 / Pavilitas株式会社</p>
+  <p class="copyright">© まちスタイル横浜 / Pavilitas株式会社</p>
  </div>
 </footer>`;
 

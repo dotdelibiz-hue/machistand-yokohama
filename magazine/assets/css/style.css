@@ -1,4 +1,4 @@
-/* まちスタンド横浜 基本スタイル（2026-12-28「きょうの立て看板」。決まりは brand/README.md）
+/* まちスタイル横浜 基本スタイル（2026-12-28「きょうの立て看板」。決まりは brand/README.md）
    立て看板が、題字・見出し・図案・終わりの絵に立つ。青は横浜の港の青、差し色は赤レンガの色。写真を主役にして、ほかは静かに組む。 */
 @font-face { font-family: H; src: url(h.woff2) format("woff2"); font-weight: 900; font-display: swap; }
 :root {

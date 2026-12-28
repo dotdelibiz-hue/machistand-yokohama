@@ -1,4 +1,4 @@
-/* まちスタンド — 開店・閉店速報の描画（素のJS・依存なし）
+/* まちスタイル — 開店・閉店速報の描画（素のJS・依存なし）
  * data/openclose.json を読み込み、[data-openclose] 要素に描画する。
  *   data-openclose="top"  … トップの「開店・閉店」（開店は写真で4件、閉店は文字で5件）
  *   data-openclose="list" … 一覧ページ（全件＋開店／閉店の絞り込み）
