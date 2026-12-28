@@ -1,202 +1,254 @@
 {
-  "meta": {
-    "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/events.json。こちらの変更は他都市に入らない）。毎週この1ファイルを差し替える。運用手順は docs/editorial-ops.md。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。url=出典、officialUrl=公式サイト（出典と別にある場合）、checkedAt=確認日。出典にない料金・出店数・主催者は書かない（organizer=null は主催者が出典に明記されていないもの）。dateText は会期・時間帯が日ごとに違うときの日時表記。 写真：photo（画像パス）・photoKind（\"image\"=実写ではないイメージ画像。カードに「※イメージ画像」を表示し、Event構造化データの画像には使わない／\"real\"=実写）・photoAlt（代替テキスト。イメージ画像なら末尾に（イメージ画像）を自動付与）・photoPos（切り抜き位置クラス op-l/op-r/op-t/op-b/op-bl）。実写に差し替えたら photoKind を \"real\" にする。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。",
-    "weekLabel": "2026年12月26日（土）・27日（日）",
-    "weekStart": "2026-12-26",
-    "weekEnd": "2026-12-27",
-    "updated": "2026-12-22",
-    "emitSampleSchema": false
+ "meta": {
+  "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/events.json。こちらの変更は他都市に入らない）。毎週この1ファイルを差し替える。運用手順は docs/editorial-ops.md。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。url=出典、officialUrl=公式サイト（出典と別にある場合）、checkedAt=確認日。出典にない料金・出店数・主催者は書かない（organizer=null は主催者が出典に明記されていないもの）。dateText は会期・時間帯が日ごとに違うときの日時表記。 写真：photo（画像パス）・photoKind（\"image\"=実写ではないイメージ画像。カードに「※イメージ画像」を表示し、Event構造化データの画像には使わない／\"real\"=実写）・photoAlt（代替テキスト。イメージ画像なら末尾に（イメージ画像）を自動付与）・photoPos（切り抜き位置クラス op-l/op-r/op-t/op-b/op-bl）。実写に差し替えたら photoKind を \"real\" にする。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。",
+  "weekLabel": "2027年1月2日（土）・3日（日）",
+  "weekStart": "2027-01-02",
+  "weekEnd": "2027-01-03",
+  "updated": "2026-12-29",
+  "emitSampleSchema": false
+ },
+ "events": [
+  {
+   "id": "mm-shishimai-2027",
+   "sample": false,
+   "pick": true,
+   "name": "新春獅子舞演舞（ランドマークプラザ・MARK IS みなとみらい）",
+   "startDate": "2027-01-02T11:00:00+09:00",
+   "endDate": "2027-01-02T15:30:00+09:00",
+   "dateText": "1月2日（土）／ランドマークプラザ 11:00・13:00・14:00・15:00、MARK IS みなとみらい 11:30・13:30・14:30・15:30",
+   "area": "みなとみらい",
+   "venue": "ランドマークプラザ・MARK IS みなとみらい",
+   "address": "横浜市西区みなとみらい2-2-1（ランドマークプラザ）／3-5-1（MARK IS みなとみらい）",
+   "price": "出典に記載なし",
+   "isFree": false,
+   "tags": [
+    "お正月",
+    "ファミリー"
+   ],
+   "summary": "1月2日、ランドマークプラザとMARK IS みなとみらいで獅子舞の演舞。時刻は2館で30分ずつずれているので、続けて見ることもできます。",
+   "url": "https://www.sankei.com/pressrelease/prtimes/J2B265W6OBMEPHLWFKVDFEXWCE/",
+   "checkedAt": "2026-12-23",
+   "organizer": null,
+   "photoNote": "獅子舞の演舞（4:3）",
+   "photo": "/magazine/assets/img/thumbs/press/landmark-shishimai.jpg",
+   "photoKind": "press",
+   "photoAlt": "新春獅子舞演舞（過去の様子）：金色の獅子頭に緑の唐草模様の衣装の獅子舞と、おかめ面の踊り手",
+   "photoCredit": "画像：三菱地所プロパティマネジメント株式会社（プレスリリースより）",
+   "photoSourceUrl": "https://www.sankei.com/pressrelease/prtimes/J2B265W6OBMEPHLWFKVDFEXWCE/",
+   "hook": "2館で30分ずらして、獅子舞。",
+   "hours": {
+    "2027-01-02": "11:00〜15:30（各館4回）"
+   }
   },
-  "events": [
-    {
-      "id": "realdgame-christmas-pacifico",
-      "sample": false,
-      "pick": true,
-      "name": "リアル脱出ゲーム『終わらないクリスマスからの脱出』＋キッチンカー11店舗",
-      "startDate": "2026-12-26T10:30:00+09:00",
-      "endDate": "2026-12-27T19:30:00+09:00",
-      "dateText": "12月26日（土）・27日（日）／キッチンカー：26日 10:30〜21:00、27日 10:30〜19:30",
-      "area": "みなとみらい",
-      "venue": "パシフィコ横浜 展示ホール",
-      "address": "横浜市西区みなとみらい1-1-1",
-      "price": "チケット制（料金は公式サイトで確認）",
-      "isFree": false,
-      "tags": [
-        "キッチンカー",
-        "謎解き"
-      ],
-      "summary": "リアル脱出ゲームの会場にキッチンカー11店舗が並ぶ2日間。キッチンカーの営業時間は日によって異なります。チケットの種類・料金は公式サイトで確認を。",
-      "url": "https://www.topics.or.jp/ud/pressrelease/6b28d0f1126217da2d000004",
-      "officialUrl": "https://realdgame.jp/s/christmas2026/",
-      "checkedAt": "2026-12-22",
-      "organizer": {
-        "name": "SCRAP",
-        "isOperator": false
-      },
-      "photoNote": "キッチンカーの並びと会場入口（4:3）",
-      "photo": "/magazine/assets/img/thumbs/press/scrap-christmas.jpg",
-      "photoKind": "press",
-      "photoAlt": "リアル脱出ゲーム『終わらないクリスマスからの脱出』のキービジュアル（クリスマスツリーとサンタクロースの後ろ姿）",
-      "photoPos": "op-t",
-      "photoCredit": "画像：株式会社SCRAP（プレスリリースより）",
-      "photoSourceUrl": "https://news.infoseek.co.jp/article/atpress_653179/",
-      "hook": "謎解きの隣に、キッチンカー11店。",
-      "hours": {
-        "2026-12-26": "10:30〜21:00",
-        "2026-12-27": "10:30〜19:30"
-      }
-    },
-    {
-      "id": "riverside-ebiimo-marche",
-      "sample": false,
-      "pick": true,
-      "name": "マルシェはリバーサイド ～冬の海老芋まつり～",
-      "startDate": "2026-12-26T11:00:00+09:00",
-      "endDate": "2026-12-26T15:30:00+09:00",
-      "dateText": "12月26日（土） 11:00〜15:30",
-      "area": "中区山下町",
-      "venue": "no count（サンリバー元町1F）",
-      "address": "横浜市中区山下町112-1 サンリバー元町1F",
-      "price": "入場無料",
-      "isFree": true,
-      "tags": [
-        "マルシェ",
-        "無料"
-      ],
-      "summary": "磐田の生産者による冬野菜のマルシェ。テーマは海老芋です。",
-      "url": "https://resemom.jp/release/prtimes/20261216/240668.html",
-      "checkedAt": "2026-12-22",
-      "organizer": null,
-      "photoNote": "海老芋と冬野菜が並ぶ売り場（4:3）",
-      "hook": "主役は、磐田の海老芋。"
-    },
-    {
-      "id": "gumyoji-hashi-ichiba",
-      "sample": false,
-      "pick": 1,
-      "name": "橋の上の、弘明寺市場",
-      "startDate": "2026-12-26T13:00:00+09:00",
-      "endDate": "2026-12-27T17:00:00+09:00",
-      "dateText": "12月26日（土）・27日（日） 各日13:00〜17:00",
-      "area": "南区・弘明寺",
-      "venue": "弘明寺かんのん通り商店街",
-      "address": "横浜市南区 弘明寺かんのん通り商店街",
-      "price": "出典に記載なし（主催の告知で確認）",
-      "isFree": false,
-      "tags": [
-        "マルシェ",
-        "商店街"
-      ],
-      "summary": "弘明寺かんのん通り商店街で開かれる市場。今年最後の開催です。",
-      "url": "https://www.instagram.com/p/DhMsq0_yqAi/",
-      "checkedAt": "2026-12-22",
-      "organizer": null,
-      "photoNote": "橋の上に並ぶ出店と商店街のアーケード（4:3）",
-      "hook": "橋の上に立つ、今年最後の市。",
-      "hours": "13:00〜17:00"
-    },
-    {
-      "id": "minatomirai-farmers-asaichi",
-      "sample": false,
-      "pick": false,
-      "name": "みなとみらい農家朝市",
-      "startDate": "2026-12-27T09:00:00+09:00",
-      "endDate": "2026-12-27T10:30:00+09:00",
-      "dateText": "12月27日（日） 9:00〜10:30（毎月第4日曜日）",
-      "area": "みなとみらい",
-      "venue": "高島中央公園",
-      "address": "横浜市西区 高島中央公園",
-      "price": "出典に記載なし",
-      "isFree": false,
-      "tags": [
-        "朝市"
-      ],
-      "summary": "毎月第4日曜日に開かれる農家の朝市。9:00〜10:30の短時間開催です。",
-      "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/nochi/nou-guide/nou-eventcalendar.html",
-      "checkedAt": "2026-12-22",
-      "organizer": null,
-      "photoNote": "朝市の売り場と買い物客の手元（4:3）",
-      "hook": "日曜の朝、90分だけ。"
-    },
-    {
-      "id": "chubu-shimin-asaichi-hodogaya",
-      "sample": false,
-      "pick": false,
-      "name": "横浜中部地区市民朝市",
-      "startDate": "2026-12-27T09:30:00+09:00",
-      "endDate": "2026-12-27T10:30:00+09:00",
-      "dateText": "12月27日（日） 9:30〜10:30（売り切れ次第終了）",
-      "area": "保土ケ谷",
-      "venue": "県立保土ケ谷公園 噴水広場野外ステージ前",
-      "address": "県立保土ケ谷公園 噴水広場野外ステージ前",
-      "price": "出典に記載なし",
-      "isFree": false,
-      "tags": [
-        "朝市"
-      ],
-      "summary": "県立保土ケ谷公園の噴水広場で開かれる市民朝市。売り切れ次第終了なので早めの来場がおすすめです。",
-      "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/nochi/nou-guide/nou-eventcalendar.html",
-      "checkedAt": "2026-12-22",
-      "organizer": null,
-      "photoNote": "噴水広場の朝市の様子（4:3）",
-      "hook": "噴水の前、売り切れるまで。"
-    },
-    {
-      "id": "yorunoyo-2026",
-      "sample": false,
-      "pick": false,
-      "name": "ヨルノヨ2026",
-      "startDate": "2026-12-04T17:00:00+09:00",
-      "endDate": "2026-12-30T21:05:00+09:00",
-      "dateText": "開催中：12月4日（金）〜12月30日（水） 17:00〜21:05（今週末も開催）",
-      "area": "横浜都心臨海部",
-      "venue": "大さん橋・山下公園ほか",
-      "address": "横浜都心臨海部（大さん橋・山下公園ほか）",
-      "price": "無料",
-      "isFree": true,
-      "tags": [
-        "無料",
-        "夜も楽しめる"
-      ],
-      "summary": "大さん橋・山下公園ほか横浜都心臨海部で開かれている夜のイベント（17:00〜21:05）。12月30日まで開催中で、今週末も楽しめます。",
-      "url": "https://www.tokyu.co.jp/area/yokohama/article/arti-01M9HRMG9WD99T31D8W0W0P6F7/",
-      "checkedAt": "2026-12-22",
-      "organizer": null,
-      "photoNote": "夜の大さん橋・山下公園の景色（4:3）",
-      "photo": "/magazine/assets/img/thumbs/press/yorunoyo.jpg",
-      "photoKind": "press",
-      "photoAlt": "ヨルノヨの夜景演出：夜のビル街を背に、階段状の広場一面に色とりどりの光の映像が投影されている",
-      "photoCredit": "画像：THE YOKOHAMA ILLUMINATION・ヨルノヨ実行委員会（プレスリリースより）",
-      "photoSourceUrl": "https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT000009A000190230",
-      "hook": "夜の港へ。5時から、無料。",
-      "hours": "17:00〜21:05"
-    },
-    {
-      "id": "christmas-market-akarenga",
-      "sample": false,
-      "pick": false,
-      "name": "Christmas Market in 横浜赤レンガ倉庫",
-      "startDate": "2026-11-20",
-      "endDate": "2026-12-25",
-      "dateText": "11月20日（金）〜12月25日（金）まで ※今週末（26日・27日）は開催していません。12月5日以降は11:00〜22:00",
-      "area": "赤レンガ倉庫",
-      "venue": "横浜赤レンガ倉庫イベント広場・赤レンガパーク",
-      "address": "横浜赤レンガ倉庫イベント広場・赤レンガパーク",
-      "price": "出典に記載なし",
-      "isFree": false,
-      "tags": [
-        "クリスマスマーケット"
-      ],
-      "summary": "12月25日（金）が最終日。今週末より前に行けるなら、平日夜のうちにどうぞ。",
-      "url": "https://www.tokyu.co.jp/area/yokohama/article/arti-01M9HRMG9WD99T31D8W0W0P6F7/",
-      "checkedAt": "2026-12-22",
-      "organizer": null,
-      "photoNote": "赤レンガ倉庫を背にしたマーケットの夜景（4:3）",
-      "photo": "/magazine/assets/img/thumbs/press/akarenga-tree.jpg",
-      "photoKind": "press",
-      "photoAlt": "Christmas Market in 横浜赤レンガ倉庫：電飾で輝く大きなクリスマスツリーと、ツリーの前で記念撮影する来場者",
-      "photoCredit": "画像：株式会社横浜赤レンガ（プレスリリースより）",
-      "photoSourceUrl": "https://prtimes.jp/main/html/rd/p/000000242.000023251.html"
-    }
-  ]
+  {
+   "id": "markis-shodo-2027",
+   "sample": false,
+   "pick": false,
+   "name": "書道家パフォーマンス・書初めワークショップ（MARK IS みなとみらい）",
+   "startDate": "2027-01-03T11:00:00+09:00",
+   "endDate": "2027-01-03T15:00:00+09:00",
+   "dateText": "1月3日（日）／パフォーマンス 11:00〜11:30、書初めワークショップ 13:00〜15:00（先着50名・10:00から整理券）",
+   "area": "みなとみらい",
+   "venue": "MARK IS みなとみらい 1階グランドガレリア",
+   "address": "横浜市西区みなとみらい3-5-1",
+   "price": "出典に記載なし（ワークショップは前日・当日あわせて1,000円以上のレシート提示が条件）",
+   "isFree": false,
+   "tags": [
+    "お正月",
+    "ワークショップ"
+   ],
+   "summary": "1月3日の午前に書道家のパフォーマンス、午後に書初めワークショップ。ワークショップは先着50名で、10:00から整理券を配ります。",
+   "url": "https://www.sankei.com/pressrelease/prtimes/J2B265W6OBMEPHLWFKVDFEXWCE/",
+   "checkedAt": "2026-12-23",
+   "organizer": null,
+   "photoNote": "書道パフォーマンスの様子（4:3）",
+   "hook": "3日は、書初め。",
+   "hours": {
+    "2027-01-03": "11:00〜15:00"
+   }
+  },
+  {
+   "id": "mm-fukubukuro-2027",
+   "sample": false,
+   "pick": false,
+   "name": "福袋・グルメ福袋（ランドマークプラザ・MARK IS みなとみらい）",
+   "startDate": "2026-12-18",
+   "endDate": "2027-01-03",
+   "dateText": "12月18日（金）から販売、無くなり次第終了（今週末も残っていれば購入可）",
+   "area": "みなとみらい",
+   "venue": "ランドマークプラザ・MARK IS みなとみらい",
+   "address": "横浜市西区みなとみらい2-2-1（ランドマークプラザ）／3-5-1（MARK IS みなとみらい）",
+   "price": "店舗により異なる（出典に記載なし）",
+   "isFree": false,
+   "tags": [
+    "お正月",
+    "買い物"
+   ],
+   "summary": "ランドマークプラザ約20店舗、MARK IS みなとみらい約30店舗で福袋・グルメ福袋を販売中。無くなり次第終了で、参加店舗数は変わることがあります。",
+   "url": "https://www.sankei.com/pressrelease/prtimes/J2B265W6OBMEPHLWFKVDFEXWCE/",
+   "checkedAt": "2026-12-23",
+   "organizer": null,
+   "photoNote": "福袋が並ぶ店頭（4:3）",
+   "hook": "残り福を探しに。"
+  },
+  {
+   "id": "sankeien-oshogatsu-2027",
+   "sample": false,
+   "pick": true,
+   "name": "三溪園のお正月",
+   "startDate": "2027-01-01T09:00:00+09:00",
+   "endDate": "2027-01-03T17:00:00+09:00",
+   "dateText": "1月1日（金・祝）〜3日（日）9:00〜17:00（入園は16:30まで）／2日 庖丁式 11:00・14:00、3日 箏の演奏 10:00・11:30・13:00・14:30",
+   "area": "本牧",
+   "venue": "三溪園",
+   "address": "横浜市中区本牧（三溪園）",
+   "price": "入園料 大人700円・小中学生200円（催しの席は別途有料、庖丁式は無料の立ち見エリアあり）",
+   "isFree": false,
+   "tags": [
+    "お正月",
+    "伝統行事"
+   ],
+   "summary": "2日は庖丁式「宝船之鯛」（各約60分、有料席S 3,200円／A 3,500円／B 3,000円・無料の立ち見エリアあり）、3日は箏の演奏（各約40分、S 1,000円〜C 500円）。鶴翔閣の公開は9:00〜16:00、茶論 望塔亭は2日・3日の9:00〜16:30。有料席はPeatixで販売。",
+   "url": "https://www.sankeien.or.jp/event/10862/",
+   "checkedAt": "2026-12-28",
+   "organizer": null,
+   "photoNote": "庭園と古建築のお正月の様子（4:3）",
+   "hook": "庖丁式と箏で、庭園のお正月。",
+   "hours": {
+    "2027-01-02": "9:00〜17:00",
+    "2027-01-03": "9:00〜17:00"
+   }
+  },
+  {
+   "id": "iseyama-hatsumode-2027",
+   "sample": false,
+   "pick": false,
+   "name": "伊勢山皇大神宮の初詣",
+   "startDate": "2027-01-02T06:00:00+09:00",
+   "endDate": "2027-01-03T20:00:00+09:00",
+   "dateText": "1月2日（土）・3日（日）参拝 6:00〜20:00／お守り・御朱印 7:00〜20:00／御祈祷の受付 8:00〜17:00",
+   "area": "桜木町",
+   "venue": "伊勢山皇大神宮",
+   "address": "横浜市西区（桜木町駅から徒歩10分）",
+   "price": "出典に記載なし",
+   "isFree": false,
+   "tags": [
+    "お正月",
+    "初詣"
+   ],
+   "summary": "桜木町駅から徒歩10分。12月31日17時から1月3日まで駐車場は使えないので、電車で。",
+   "url": "https://www.iseyama.jp/information/r9_newyear",
+   "checkedAt": "2026-12-28",
+   "organizer": null,
+   "photoNote": "参道と社殿（4:3）",
+   "hook": "桜木町から歩いて初詣。",
+   "hours": {
+    "2027-01-02": "6:00〜20:00",
+    "2027-01-03": "6:00〜20:00"
+   }
+  },
+  {
+   "id": "the-berry-yokohama-2027",
+   "sample": false,
+   "pick": true,
+   "name": "the BERRY YOKOHAMA いちご狩り（年始は1月2日から）",
+   "startDate": "2027-01-02T09:00:00+09:00",
+   "endDate": "2027-01-03T16:00:00+09:00",
+   "dateText": "1月2日（土）・3日（日）9:00〜16:00（営業日は火・木・土・日・祝、年始は1月2日から）",
+   "area": "戸塚",
+   "venue": "the BERRY YOKOHAMA（受付：グリーンファーム戸塚深谷店）",
+   "address": "横浜市戸塚区汲沢町483-1",
+   "price": "大人・小学生以上 休日3,500円、園児 休日2,300円、70歳以上 休日2,500円、0〜2歳無料（12月31日〜1月3日は1人500円加算）",
+   "isFree": false,
+   "tags": [
+    "いちご狩り",
+    "ファミリー"
+   ],
+   "summary": "吊り下げ式栽培の「天空のいちご狩り」。事前予約必須（前日23:00まで、公式）。12月31日〜1月3日は通常料金に1人500円加算。",
+   "url": "https://prtimes.jp/main/html/rd/p/000000006.000177479.html",
+   "officialUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/",
+   "checkedAt": "2026-12-24",
+   "organizer": null,
+   "photoNote": "吊り下げ式栽培棚のいちご（4:3）",
+   "photo": "/magazine/assets/img/thumbs/press/berry-yokohama.jpg",
+   "photoKind": "press",
+   "photoAlt": "the BERRY YOKOHAMAの吊り下げ式栽培棚に実る赤いいちご",
+   "photoCredit": "画像：株式会社グリーンファーム（プレスリリースより）",
+   "photoSourceUrl": "https://prtimes.jp/main/html/rd/p/000000006.000177479.html",
+   "hook": "年始は2日から、天空のいちご狩り。",
+   "hours": {
+    "2027-01-02": "9:00〜16:00",
+    "2027-01-03": "9:00〜16:00"
+   }
+  },
+  {
+   "id": "pukey-goddess-popup",
+   "sample": false,
+   "pick": false,
+   "name": "『PUKEY GODDESS SHOT TRICK』POP UP STORE＆特別展示",
+   "startDate": "2026-12-26T11:00:00+09:00",
+   "endDate": "2027-01-11T19:00:00+09:00",
+   "dateText": "12月26日（土）〜1月11日（月・祝）11:00〜19:00（12月31日は18:30まで、1月1日は休館）",
+   "area": "横浜駅",
+   "venue": "横浜スカイビル8F イベントスペース by マルイ",
+   "address": "横浜スカイビル8F",
+   "price": "出典に記載なし",
+   "isFree": false,
+   "tags": [
+    "ポップアップ",
+    "展示"
+   ],
+   "summary": "ゲーム初の単独POP UP。新規グッズ15アイテム32種の先行販売と、等身大パネルなどの特別展示。購入制限あり。",
+   "url": "https://mantan-web.jp/prtimes/article/20261225prt00m200001193a.html",
+   "officialUrl": "https://www.0101.co.jp/405/info/index.html?contents_id=1238",
+   "checkedAt": "2026-12-25",
+   "organizer": null,
+   "photoNote": "会場のキービジュアル（4:3）",
+   "photo": "/magazine/assets/img/thumbs/press/pukey-goddess-popup.jpg",
+   "photoKind": "press",
+   "photoAlt": "『PUKEY GODDESS SHOT TRICK』POP UP STORE＆特別展示のキービジュアル（酒瓶とグラスを持つファム・スールと、12月26日から1月11日・横浜スカイビル8Fの案内）",
+   "photoCredit": "画像：株式会社A3（プレスリリースより）",
+   "photoSourceUrl": "https://mantan-web.jp/prtimes/article/20261225prt00m200001193a.html",
+   "hook": "2日・3日も11時から。",
+   "hours": {
+    "2027-01-02": "11:00〜19:00",
+    "2027-01-03": "11:00〜19:00"
+   }
+  },
+  {
+   "id": "eric-carle-immersive",
+   "sample": false,
+   "pick": false,
+   "name": "WORLD OF ERIC CARLE'S VERY IMMERSIVE EXPERIENCE（1月1日〜3日は休館）",
+   "startDate": "2026-12-25T10:00:00+09:00",
+   "endDate": "2027-03-28T20:00:00+09:00",
+   "dateText": "1月1日〜3日は休館。今週末（2日・3日）は開いていません（会期は3月28日まで、10:00〜20:00）",
+   "area": "横浜駅",
+   "venue": "YOKOHAMA COAST",
+   "address": "横浜市西区高島2-14-9 ASOBUILD 2F",
+   "price": "大人 当日土日祝3,300円ほか（公式・プレスリリースで確認）",
+   "isFree": false,
+   "tags": [
+    "体験",
+    "ファミリー"
+   ],
+   "summary": "『はらぺこあおむし』の没入体験。1月1日〜3日は休館なので、今週末は行けません。次に行けるのは1月4日以降です。",
+   "url": "https://www.mapion.co.jp/news/release/000000011.000137447-all/",
+   "officialUrl": "https://ericcarleimmersive.jp",
+   "checkedAt": "2026-12-25",
+   "organizer": null,
+   "photoNote": "キービジュアル（4:3）",
+   "photo": "/magazine/assets/img/thumbs/press/eric-carle-immersive.jpg",
+   "photoKind": "press",
+   "photoAlt": "WORLD OF ERIC CARLE'S VERY IMMERSIVE EXPERIENCEのキービジュアル（はらぺこあおむしと月、イベント名の文字）",
+   "photoCredit": "画像：株式会社オフィスワイズ（プレスリリースより）",
+   "photoSourceUrl": "https://www.mapion.co.jp/news/release/000000011.000137447-all/",
+   "hook": "今週末は休館。4日から。",
+   "hours": {
+    "2027-01-02": "休館",
+    "2027-01-03": "休館"
+   }
+  }
+ ],
+ "_readme": " ／2026-12-29（追記31）：週を2027年1月2日・3日に差し替え。掲載済み記事で出典確認済みのものだけ（年末年始まとめ・三溪園・伊勢山・the BERRY・PUKEY・エリック・カール）。エリック・カールは1月1日〜3日休館のためpick=falseで休館を明記。ヨルノヨ・赤レンガ・12/26・27の単発イベントは削除。"
 }
