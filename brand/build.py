@@ -1,99 +1,54 @@
 #!/usr/bin/env python3
-"""まちスタンドのロゴ・印・図案・背景・アイコンを書き出す。
-使い方: pip install fonttools pillow && python3 brand/build.py <LINE Seed JP ExtraBold の ttf>
-印は漢字の「立」であり、屋台でもある。幌の縞は国際信号旗の Y（黄と赤の斜め縞）＝ Yokohama。
-"""
-import sys, os, re
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+"""図案・題字・見出しの書体・アイコンの元を書き出す。使い方: python3 brand/build.py <Zen Kaku Gothic New Black の ttf>（要 fonttools）
+art.json＝場所と催しの絵（この絵が元。色を変えるときはここを直す）。見出しの文字を変えたら、必ずかけ直す（書体は使う字だけの切り出し）。"""
+import json, re, subprocess, sys, tempfile
+from pathlib import Path
+B = Path(__file__).parent; ROOT = B.parent; IMG = ROOT / 'magazine/assets/img'; ZU = IMG / 'zu'
+INK, K, M, A, P, W, SKY = '#1c2733', '#0b57a4', '#7fb1dc', '#d2694a', '#cfe1f1', '#fff', '#dceaf5'
+D = json.loads((B / 'art.json').read_text()); ART = D['art']
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG = ROOT + "/magazine/assets/img"
-INK, RED, YEL, PAPER = "#17202e", "#d9291c", "#ffc814", "#fbf5e6"
-font = TTFont(sys.argv[1]); GS = font.getGlyphSet(); CM = font.getBestCmap(); UPM = font["head"].unitsPerEm
+def sign(x, y, h, face=K, sym='', lw=None):
+    """立て看板。x=前板の左足 y=地面 h=高さ。題字・見出し・図案・終わりの絵はすべてこの形"""
+    k = h / 44; lw = lw or max(1.6, 2.2 * k); pt = lambda a, b: f'{x + a * k:.1f} {y - h + b * k:.1f}'
+    return (f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="leg" d="M{pt(31, 3)}L{pt(39, 43)}M{pt(29, 29)}L{pt(36, 29)}M{pt(5.2, 34)}L{pt(4, 43)}M{pt(27.6, 34)}L{pt(26.4, 43)}" stroke="{INK}" stroke-width="{lw:.2f}"/>'
+            f'<path d="M{pt(9, 2)}L{pt(31, 2)}L{pt(27.2, 37)}L{pt(5.2, 37)}z" fill="{face}" stroke="{face}" stroke-width="{1.6 * k:.2f}"/>'
+            f'<g transform="translate({x} {y - h}) scale({k:.3f}) matrix(1 0 -.108 1 3.6 0)" stroke="#fff" stroke-width="1.7">{sym}</g></g>')
+def svg(w, h, body): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}</svg>\n'
+def out(p, s): p.write_text(re.sub(r'var\(--sky,\s*(#\w+)\)', r'\1', s))
 
-def text(s, x, base, size, gap=0):
-    k, d = size / UPM, []
-    for c in s:
-        g = GS[CM[ord(c)]]; p = SVGPathPen(GS, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
-        g.draw(TransformPen(p, (k, 0, 0, -k, x, base))); d.append(p.getCommands()); x += g.width * k + gap
-    return "".join(d), x - gap
+# 店の業種。板の中の印だけを替える
+SY = {'ramen': '<path d="M10 18h16c0 5-3 8-5.500 9h-5C13 26 10 23 10 18zM14 15l9-5M17 15l8-3.500"/>', 'teppan': '<path d="M9.500 22h17M12 22v5M24 22v5M13 18.500c0-5 10-5 10 0z"/>',
+      'yakitori': '<path d="M18 9v19M14.500 11.500h7v4h-7zM14.500 18.500h7v4h-7z"/>', 'barber': '<path d="M12.500 10l9.500 12M23.500 10L14 22"/><circle cx="12.500" cy="24.500" r="2.500"/><circle cx="23.500" cy="24.500" r="2.500"/>',
+      'pan': '<path d="M12.500 17c-3.500-1.500-2-6 1.500-6h8c3.500 0 5 4.500 1.500 6v9h-11z"/>', 'gacha': '<circle cx="18" cy="19" r="8"/><path d="M10 19h16M15.500 19a2.500 2.500 0 0 0 5 0"/>',
+      'cafe': '<path d="M11 15h11v6c0 3-2 5-4 5h-3c-2 0-4-2-4-5zM22 16.500c5-1 5 5 0 5M14.500 9.500v2.500M18.500 9.500v2.500"/>', 'fashion': '<path d="M14.500 11l-5 3 2 4 2-1v9.500h9V17l2 1 2-4-5-3c-1 2.500-6 2.500-7 0z"/>',
+      'shop': '<path d="M12 28V11h12v17M9.500 28h17M20.500 20v.1"/>', 'hito': '<circle cx="18" cy="14" r="4"/><path d="M10 27c0-9 16-9 16 0z"/>', 'shirabe': '<circle cx="16.500" cy="17" r="5.500"/><path d="M20.500 21.500l5 5.500"/>'}
+def shop(sym):
+    town = f'<path d="M0 148V84h34v64zM40 148V58h40v90zM168 148V70h36v78zM210 148V92h30v56z" fill="#ffffff99"/>'
+    return svg(240, 180, f'<path d="M0 0h240v180H0z" fill="{SKY}"/>{town}<path d="M0 148h240v32H0z" fill="{P}"/><path d="M0 148h240" stroke="{INK}" stroke-width="2"/>{sign(70, 162, 122, sym=sym, lw=3.4)}')
 
-def stripes(x0, x1, y0, y1, w=7.2, col=RED):
-    """右上がりの斜め縞（信号旗Y）"""
-    h, out, x = y1 - y0, "", x0 - (y1 - y0)
-    while x < x1 + h:
-        out += f"M{x:.1f} {y1}l{h} {-h}h{w}l{-h} {h}z"; x += w * 2
-    return f'<path fill="{col}" d="{out}"/>'
+if __name__ == '__main__':
+    for f in ZU.glob('*.svg'): f.unlink()
+    for k, s in SY.items(): out(ZU / f'{k}.svg', shop(s))
+    full = lambda k: ART[k].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    for name, k in {'asaichi': 'asaichi', 'park': 'funsui', 'marche': 'hashi', 'kanran': 'a-minatomirai', 'akarenga': 'a-akarenga', 'eki': 'a-yokohama', 'yokocho': 'a-noge', 'shotengai': 'a-hakuraku', 'ichigo': 'a-totsuka'}.items(): out(ZU / f'{name}.svg', full(k))
+    cart = re.search(r'<svg class="cart".*?>(.*)</svg>', D['banner'], re.S).group(1)
+    out(ZU / 'kitchencar.svg', svg(240, 180, f'<path d="M0 0h240v180H0z" fill="{SKY}"/><path d="M0 148V66h40v82zM48 148V44h46v104zM176 148V58h40v90z" fill="#ffffff99"/><path d="M0 148h240v32H0z" fill="{P}"/><path d="M0 148h240" stroke="{INK}" stroke-width="2"/><g transform="translate(26 23.500) scale(1.500)" fill="none">{cart}</g>'))
+    stars = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/>' for x, y, r in ((24, 26, 1.6), (70, 14, 1.2), (118, 30, 1.6), (150, 12, 1.2), (206, 22, 1.6), (232, 44, 1.2)))
+    night = full('a-minatomirai').replace('var(--sky,#e4f0f8)', '#123a68').replace(f'stroke="{INK}"', 'stroke="#a5cbe4"')
+    out(ZU / 'light.svg', re.sub(r'(fill="#123a68"/>)', r'\1' + stars, night, count=1))
 
-# 印（64×64）。てっぺんの点・幌・2本の脚・地面 ＝ 立
-def mark(ink=INK, uid="a"):
-    roof = "M8 19H56L60 32H4Z"
-    return (f'<clipPath id="{uid}"><path d="{roof}"/></clipPath>'
-            f'<path fill="{ink}" d="M27 2h10v11H27zM2 12h60v7H2z"/>'
-            f'<path fill="{YEL}" d="{roof}"/><g clip-path="url(#{uid})">{stripes(4, 60, 19, 32, 9)}</g>'
-            f'<path fill="{ink}" d="M14 32h9l4 20h-9zM41 32h9l-4 20h-9zM2 52h60v8H2z"/>')
+    logo = lambda f: re.sub(r'<svg [^>]*viewBox="([^"]*)"[^>]*>', r'<svg xmlns="http://www.w3.org/2000/svg" viewBox="\1" fill="none">', (B / f).read_text())
+    out(IMG / 'logo.svg', logo('logo.svg')); out(IMG / 'logo-w.svg', logo('logo-w.svg'))
+    # 印：立て看板に「横」1字ぶんの線のかわりに、告知の3本線
+    lines = '<path d="M11.500 12.500h13M11.500 19h13M11.500 25.500h8" stroke-width="2.600"/>'
+    out(IMG / 'mark.svg', svg(64, 64, sign(7.5, 60, 57, sym=lines, lw=3.6)))
+    out(IMG / 'favicon.svg', svg(64, 64, f'<rect width="64" height="64" rx="12" fill="#fff"/>{sign(9, 59, 54, sym=lines, lw=4)}'))
 
-def svg(w, h, body, extra=""):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"{extra}>{body}</svg>\n'
-
-def put(name, s):
-    os.makedirs(os.path.dirname(f"{IMG}/{name}"), exist_ok=True); open(f"{IMG}/{name}", "w").write(s)
-
-# ロゴ：名前の7文字が、印と同じ地面に立つ。都市名は立て札
-def logo(ink=INK, plate=INK, plate_t="#fff", uid="l", city="横浜"):
-    t, x = text("まちスタンド", 74, 49.5, 47, -1.5)
-    c, cx = text(city, x + 16, 42.6, 36, 0)
-    w = cx + 8
-    body = (mark(ink, uid).replace("M2 52h60v8H2z", f"M2 52H{w:.1f}v8H2z") + f'<path fill="{ink}" d="{t}"/>'
-            f'<path fill="{plate}" d="M{x+8:.1f} 7H{w:.1f}v46H{x+8:.1f}z"/><path fill="{plate_t}" d="{c}"/>')
-    return svg(f"{w:.1f}", 64, body, ' role="img" aria-label="まちスタンド横浜"')
-
-put("logo.svg", logo())
-put("logo-w.svg", logo("#fff", YEL, INK, "w"))
-put("mark.svg", svg(64, 64, mark()))
-put("favicon.svg", svg(64, 64, re.sub(r'<clipPath.*?</clipPath>|<g .*?</g>', "", mark()).replace(YEL, RED)))  # 16pxでは縞がつぶれるので赤1色
-
-# 図案：すべて同じ地面（y=88〜96）に立つ、太い切り絵の形。色は墨・赤・黄・生成りだけ
-G = f'<path fill="{INK}" d="M4 88h88v6H4z"/>'
-def st(x0, x1, y0, y1, w, uid, shape):
-    return f'<clipPath id="{uid}"><path d="{shape}"/></clipPath><path fill="{YEL}" d="{shape}"/><g clip-path="url(#{uid})">{stripes(x0, x1, y0, y1, w)}</g>'
-I, R, Y, P = f'fill="{INK}"', f'fill="{RED}"', f'fill="{YEL}"', f'fill="{PAPER}"'
-ZU = {
- "marche": st(8,88,14,36,9,"m","M16 14H80L90 36H6Z")+f'<path {I} d="M12 36h7v52h-7zM77 36h7v52h-7zM19 66h58v22H19z"/><path {R} d="M34 66a14 14 0 0 1 28 0z"/>',
- "asaichi": f'<path {R} d="M14 88a34 34 0 0 1 68 0z"/><path {I} d="M48 54C35 43 35 23 48 8C61 23 61 43 48 54zM43 54C27 54 14 43 11 26C28 27 41 38 43 54zM53 54C69 54 82 43 85 26C68 27 55 38 53 54z"/>',
- "kitchencar": f'<path {Y} d="M10 20H60L64 34H6Z"/><path {I} d="M8 34h54v46H8z"/><path {R} d="M62 40h14l14 20v20H62z"/><path {P} d="M68 46h6l8 13H68zM16 40h34v18H16z"/><path {Y} d="M14 58h38v5H14z"/><circle cx="26" cy="80" r="9" {I}/><circle cx="26" cy="80" r="4.5" {P}/><circle cx="74" cy="80" r="9" {I}/><circle cx="74" cy="80" r="4.5" {P}/>',
- "ramen": f'<path {I} d="M58 8h5L52 52h-5zM68 10h5L58 52h-5z"/><path {Y} d="M16 52c0-8 10-12 32-12s32 4 32 12z"/><path {R} d="M8 52H88C88 70 78 82 66 82H30C18 82 8 70 8 52z"/><path {I} d="M32 82h32v6H32z"/>',
- "cafe": f'<path {I} d="M16 42H68V68a20 20 0 0 1-20 20H36A20 20 0 0 1 16 68z"/><path fill="none" stroke="{INK}" stroke-width="8" d="M68 50h5a9 9 0 0 1 0 18h-6"/><path {R} d="M38 8c12 10-6 14 6 28h-9c-9-14 6-18-6-28z"/>',
- "pan": f'<path {R} d="M16 88V54C4 47 6 20 28 20C36 20 43 22 48 27C53 22 60 20 68 20C90 20 92 47 80 54V88z"/><path {Y} d="M25 88V48C15 45 16 29 29 29C37 29 43 32 48 38C53 32 59 29 67 29C80 29 81 45 71 48V88z"/>',
- "teppan": f'<path {R} d="M18 56C18 38 32 34 48 34S78 38 78 56z"/><path {I} d="M4 56H92V66H4zM14 66H24V88H14zM72 66H82V88H72zM64 4L73 7L63 31L54 28z"/>',
- "yakitori": f'<path {I} d="M45 4h6v84h-6z"/><path {R} d="M26 14H70V34H26zM26 58H70V78H26z"/><path {I} d="M34 38H62V54H34z"/>',
- "barber": f'<path {P} d="M34 24H62V72H34Z"/><path {R} d="M34 40L62 26V38L34 52zM34 62L62 48V60L34 72z"/><path {I} d="M28 14h40v10H28zM28 72h40v16H28z"/><circle cx="48" cy="10" r="7" {R}/>',
- "shop": st(8, 88, 18, 38, 9, "s", "M12 18H84L90 38H6Z") + f'<path {I} d="M10 38h76v50H10z"/><path {P} d="M18 48h28v28H18z"/><path {Y} d="M54 48h24v40H54z"/>',
- "gacha": f'<path {R} d="M22 12h52v32H22z"/><path {P} d="M28 18h40v22H28z"/><circle cx="37" cy="33" r="6" {Y}/><circle cx="50" cy="32" r="7" {R}/><path {I} d="M18 44h60v44H18z"/><circle cx="48" cy="58" r="9" {Y}/>',
- "fashion": f'<path {R} d="M32 12h12c2 6 6 6 8 0h12l20 14-9 15-9-5v36H30V36l-9 5-9-15z"/><path {I} d="M45 72h6v16h-6zM30 72h36v4H30z"/>',
- "light": f'<path {I} d="M48 4L66 18H30zM38 50H58V57H52V88H44V57H38z"/><path {R} d="M30 18H66L59 50H37z"/><path {Y} d="M41 24H55L52 44H44z"/>',
- "tree": f'<path {I} d="M43 74h10v14H43z"/><path {R} d="M48 6L68 32H28z"/><path {Y} d="M48 24L74 52H22z"/><path {I} d="M48 42L82 76H14z"/>',
- "machi": f'<path {R} d="M6 88V46L21 32L36 46V88z"/><path {I} fill-rule="evenodd" d="M40 12H57V88H40zM45 20V30H52V20z"/><path {Y} d="M61 42H90V88H61z"/>',
- # 横浜にしかない形（赤レンガ倉庫・観覧車・三塔）
- "akarenga": f'<path {R} d="M6 46H90V88H6z"/><path {I} d="M2 48L26 26L48 46L70 26L94 48V52H2z"/><path {Y} d="M14 88V70a6 6 0 0 1 12 0V88zM42 88V70a6 6 0 0 1 12 0V88zM70 88V70a6 6 0 0 1 12 0V88z"/>',
- "kanran": f'<path {I} d="M45 40h6L70 88H61L48 54L35 88H26z"/><circle cx="48" cy="38" r="26" fill="none" stroke="{INK}" stroke-width="5"/>' + "".join(f'<circle cx="{48+26*dx:.1f}" cy="{38+26*dy:.1f}" r="7.5" fill="{c}"/>' for dx, dy, c in ((0, -1, RED), (.71, -.71, YEL), (1, 0, RED), (.71, .71, YEL), (0, 1, RED), (-.71, .71, YEL), (-1, 0, RED), (-.71, -.71, YEL))),
- "santo": f'<path {I} d="M4 88V44H9V32H14V20H18V8H22V20H26V32H31V44H36V88z"/><path {Y} d="M41 88V46H61V88z"/><path {R} d="M38 46a13 16 0 0 1 26 0z"/><path {I} d="M49 18h4v14h-4z"/><path {R} d="M68 88V42H90V88z"/><path {I} d="M66 42L72 28H76V16L79 4L82 16V28H86L92 42z"/><circle cx="79" cy="54" r="5.5" {P}/>',
- # 4つの入口
- "yoru": f'<path {I} fill-rule="evenodd" d="M8 16H45V68H8zM22 26a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0zM22 68h9v20h-9z"/><path {R} fill-rule="evenodd" d="M51 16H88V68H51zM65 26a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0z"/><path {I} d="M65 68h9v20h-9z"/>',
- "tatsu": st(4,60,14,46,8,"t","M4 46C4 26 17 14 32 14S60 26 60 46z")+f'<path {I} d="M29 6h6v8h-6zM29 46h6v42h-6zM75 6h6v10h-6zM75 64h6v24h-6z"/><path {R} d="M78 14C84 26 88 46 88 66H68C68 46 72 26 78 14z"/>',
- "hito": f'<circle cx="48" cy="24" r="15" {R}/><path {I} d="M20 64C20 49 31 43 48 43S76 49 76 64z"/><path {Y} d="M8 64H88V88H8z"/>',
- "shirabe": f'<path {I} d="M12 14H84V27H12zM42 27H55V88H42zM20 48H33V88H20z"/><path {R} d="M55 48H79V61H55z"/>',
-}
-for k, b in ZU.items(): put(f"zu/{k}.svg", svg(96, 96, b + G))
-
-# OGP画像のもと（1200×630）。icons.cjs が画像にする。大きな「立」と都市名だけ
-def og(city="横浜"):
-    a, _ = text("まちスタンド", 534, 172, 108, -2)
-    c, cx = text(city, 552, 478, 300, 0)
-    q, _ = text("今週末、横浜でどこ行く？", 60, 604, 44, 0)
-    m = mark(uid="o").replace("M2 52h60v8H2z", "")
-    return svg(1200, 630, f'<path fill="{PAPER}" d="M0 0h1200v630H0z"/><g transform="translate(46 64) scale(7.3)">{m}</g><path fill="{INK}" d="{a}"/>'
-               f'<path fill="{INK}" d="M536 206H{cx+16:.0f}v240H536zM0 442h1200v188H0z"/><path fill="#fff" d="{c}"/><path fill="{YEL}" d="{q}"/>')
-open(os.path.dirname(os.path.abspath(__file__)) + "/og.svg", "w").write(og())
+    # 見出しの書体：固定の見出しと日付に使う字だけ
+    if len(sys.argv) > 1:
+        t = '横浜の今週末と、開店・閉店' + '横浜市の月日土日火水木金祝今週末次開催中会期終了行ける件（）・、。〜0123456789' + re.sub(r'<svg.*?</svg>|<[^>]+>', '', ''.join(D['heads'].values()) + D['banner'], flags=re.S)
+        for f in [ROOT / 'magazine/index.html', ROOT / 'magazine/404.html', *(ROOT / 'magazine').glob('*/index.html')]:
+            s = f.read_text(); t += ''.join(re.findall(r'<h[12][^>]*>(.*?)</h[12]>', s, re.S))
+        with tempfile.NamedTemporaryFile('w', suffix='.txt') as tf:
+            tf.write(''.join(sorted(set(re.sub(r'<[^>]+>', '', t))))); tf.flush()
+            subprocess.run(['pyftsubset', sys.argv[1], f'--text-file={tf.name}', '--flavor=woff2', '--layout-features=*', f'--output-file={ROOT}/magazine/assets/css/h.woff2'], check=True)

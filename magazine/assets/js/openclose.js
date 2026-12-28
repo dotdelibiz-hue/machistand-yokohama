@@ -1,6 +1,6 @@
 /* まちスタンド — 開店・閉店速報の描画（素のJS・依存なし）
  * data/openclose.json を読み込み、[data-openclose] 要素に描画する。
- *   data-openclose="top"  … トップの「開く店、たたむ店」（開店・閉店を3件ずつ）
+ *   data-openclose="top"  … トップの「開店・閉店」（開店は写真で4件、閉店は文字で5件）
  *   data-openclose="list" … 一覧ページ（全件＋開店／閉店の絞り込み）
  * 表示するのは status="confirmed"（公式発表・現地確認・店舗への直接確認で裏付け済み）のみ。
  * status="unconfirmed"（タレコミ段階）は画面に出さない＝未確認情報を速報として断定しない。
@@ -59,11 +59,11 @@
   }
 
   // 写真のない店は図案で示す（photoKind "image" の古いデータも置き換える）
-  var ZU = [[/らー?麺|ラーメン|らーめん|タンメン/, "ramen"], [/焼きそば|お好み|鉄板/, "teppan"], [/鳥|焼鳥|串/, "yakitori"], [/BARBER|理容|美容|barber/, "barber"], [/デリフランス|パン|ベーカリー/, "pan"], [/ガシャポン|ガチャ|玩具/, "gacha"], [/カフェ|キッチン|コーヒー|COFFEE|喫茶/i, "cafe"], [/Bean|アパレル|服/, "fashion"]];
+  var ZU = [[/らー?麺|ラーメン|らーめん|タンメン/, "ramen"], [/焼きそば|お好み|鉄板/, "teppan"], [/鳥|焼鳥|串/, "yakitori"], [/BARBER|理容|美容|barber/, "barber"], [/デリフランス|パン|ベーカリー/, "pan"], [/ガシャポン|ガチャ|玩具/, "gacha"], [/カフェ|キッチン|コーヒー|COFFEE|喫茶/i, "cafe"], [/Bean|アパレル|服/i, "fashion"]];
   function zu(it) {
     var hit = "shop";
     ZU.some(function (z) { if (z[0].test(it.name)) { hit = z[1]; return true; } return false; });
-    return '<figure class="ph r-11 is-zu"><img src="/magazine/assets/img/zu/' + hit + '.svg" alt="" width="96" height="96" loading="lazy"></figure>';
+    return '<figure class="ph r-11 is-zu"><img src="/magazine/assets/img/zu/' + hit + '.svg" alt="" width="240" height="180" loading="lazy"></figure>';
   }
   function pic(it) { return it.photo && it.photoKind !== "image" ? photoFigure(it) : zu(it); }
 
@@ -99,19 +99,16 @@
     document.querySelectorAll("[data-oc-label]").forEach(function (n) { n.textContent = (data.meta && data.meta.label) || ""; });
   }
 
-  // トップ：開く店（開店）とたたむ店（閉店）を3件ずつ。今日に近い順、終わった閉店は後ろ
+  // トップ：開いた店・これから開く店を写真で4件（今日に近い順）、閉まる店は文字で5件（閉店日が近い順）。値段入りのチラシ写真（photoFlyer）は使わない
   function topHTML(list, now) {
-    var t = Date.parse(now);
-    function far(it) { var d = Date.parse(it.date) - t; return it.type === "close" && d < 0 ? 1e12 - d : Math.abs(d); }
-    return ["open", "close"].map(function (k) {
-      var all = list.filter(function (it) { return it.type === k; });
-      var l = all.slice().sort(function (a, b) { return far(a) - far(b); }).slice(0, 3).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-      return '<div class="oc-col is-' + k + '"><h3>' + (k === "open" ? "開く店" : "たたむ店") + "<small>" + TYPE[k] + " " + all.length + "件</small></h3><ul>" + l.map(function (it) {
-        var d = it.date.split("-");
-        return '<li><a href="/magazine/open-close/#' + esc(it.id) + '"><span class="oc-d"><small>' + +d[1] + "月</small><b>" + +d[2] + "</b></span>" + pic(it) +
-          '<span class="oc-n"><b>' + esc(it.name) + "</b><small>" + esc(it.area) + "</small>" + (it.fact ? "<em>" + esc(it.fact) + "</em>" : "") + "</span></a>" + pressCredit(it) + "</li>";
-      }).join("") + "</ul></div>";
-    }).join("");
+    var t = Date.parse(now), far = function (it) { return Math.abs(Date.parse(it.date) - t); }, md = function (it) { var d = it.date.split("-"); return +d[1] + "." + +d[2]; };
+    var link = function (it) { return '<li><a href="/magazine/open-close/#' + esc(it.id) + '">'; }, tag = function (it) { return '<span class="oc"><i>' + TYPE[it.type] + "</i>" + md(it) + "</span>"; };
+    var tx = function (it) { return "<b>" + esc(it.name) + '</b><span class="area">' + esc(it.area.replace(/（.*/, "")) + "</span>"; };
+    var op = list.filter(function (it) { return it.type === "open" && it.photo && it.photoKind !== "image" && !it.photoFlyer; }).sort(function (a, b) { return far(a) - far(b); }).slice(0, 4).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var cl = list.filter(function (it) { return it.type === "close"; }), soon = cl.filter(function (it) { return it.date >= now; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (soon.length < 3) soon = cl.slice(0, 5);
+    return '<ul class="cards">' + op.map(function (it) { return link(it) + photoFigure(it) + tag(it) + tx(it) + "</a>" + pressCredit(it) + "</li>"; }).join("") + '</ul><ul class="closes">' +
+      soon.slice(0, 5).map(function (it) { return link(it) + tag(it) + '<span class="tx">' + tx(it) + "</span></a></li>"; }).join("") + "</ul>";
   }
   function renderTop(el, list) { el.innerHTML = topHTML(list, new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)); }
 

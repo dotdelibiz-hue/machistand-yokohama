@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "updated": "2026-12-28",
+    "note": "週末カレンダー下部「これからの横浜イベント」の元データ（横浜版専用）。掲載済みの実記事（weekend/配下）だけを載せ、日付・場所は各記事の出典どおり。end を過ぎた項目はビルド時に自動で非表示（end=null は通年・終了日未定）。"
+  },
+  "items": [
+    { "url": "/magazine/weekend/2026-12-27-kora-kani-aozora-ichi/", "title": "甲羅本店「蟹の青空市」（横浜甲羅本店ほか）", "start": "2026-12-27", "end": "2026-12-30", "dateLabel": "12月27日（日）〜30日（水）10:00〜18:00", "area": "都筑区", "note": "30日はなくなり次第終了" },
+    { "url": "/magazine/weekend/2026-12-25-pukey-goddess-popup/", "title": "『PUKEY GODDESS SHOT TRICK』POP UP STORE＆特別展示", "start": "2026-12-26", "end": "2027-01-11", "dateLabel": "12月26日（土）〜1月11日（月・祝）", "area": "横浜駅・横浜スカイビル8F", "note": "1月1日は休館" },
+    { "url": "/magazine/weekend/2026-12-25-eric-carle-immersive/", "title": "エリック・カールの没入型イベント（はらぺこあおむし）", "start": "2026-12-25", "end": "2027-03-28", "dateLabel": "12月25日（金）〜2027年3月28日（日）", "area": "横浜駅直結・YOKOHAMA COAST", "note": "1月1日〜3日は休館" },
+    { "url": "/magazine/weekend/2026-12-24-berry-yokohama/", "title": "いちご狩り「the BERRY YOKOHAMA」", "start": "2026-12-24", "end": "2027-05-31", "dateLabel": "12月24日（木）〜2027年5月末頃（予定）", "area": "戸塚区", "note": "火・木・土・日・祝営業、事前予約必須" },
+    { "url": "/magazine/weekend/2026-12-24-omo5-lounge/", "title": "OMO5横浜馬車道「View View LOUNGE」", "start": "2026-12-24", "end": null, "dateLabel": "12月24日（木）オープン・通年", "area": "馬車道", "note": "宿泊者限定" },
+    { "url": "/magazine/weekend/2026-12-23-year-end/", "title": "横浜 年末年始イベントまとめ（ナイトフラワーズ・マリンタワー初日の出ほか）", "start": "2026-12-31", "end": "2027-01-03", "dateLabel": "12月31日（木）〜1月3日（日）", "area": "みなとみらい・新港ふ頭ほか", "note": "大晦日の花火は19:00から5分程度" },
+    { "url": "/magazine/weekend/2026-12-28-iseyama-hatsumode-2027/", "title": "伊勢山皇大神宮の初詣2027", "start": "2026-12-31", "end": "2027-01-03", "dateLabel": "12月31日（木）夜〜1月3日（日）", "area": "西区・桜木町", "note": "元日は20時まで、2日・3日は6時〜20時" },
+    { "url": "/magazine/weekend/2026-12-27-yokohama-bay-hotel-newyear/", "title": "横浜ベイホテル東急 元日お正月イベント", "start": "2027-01-01", "end": "2027-01-01", "dateLabel": "2027年1月1日（金・祝）10:00〜17:00", "area": "みなとみらい", "note": "入場無料" },
+    { "url": "/magazine/weekend/2026-12-28-sankeien-oshogatsu-2027/", "title": "三溪園のお正月2027", "start": "2027-01-01", "end": "2027-01-03", "dateLabel": "1月1日（金・祝）〜3日（日）", "area": "中区本牧", "note": "鶴翔閣は9時〜16時公開" },
+    { "url": "/magazine/weekend/2026-12-27-kannai-ekichika-art/", "title": "関内駅チカアート市（ハンドメイドマルシェ）", "start": "2027-01-07", "end": "2027-01-10", "dateLabel": "1月7日（木）〜10日（日）", "area": "関内", "note": "入場無料" },
+    { "url": "/magazine/weekend/2026-12-25-newoman-new-ennichi/", "title": "ヨコハマ ニュー縁日〜福を集める3日間〜", "start": "2027-01-09", "end": "2027-01-11", "dateLabel": "1月9日（土）〜11日（月・祝）", "area": "横浜駅・ニュウマン横浜", "note": "入場無料、落語・書道は事前予約制" },
+    { "url": "/magazine/weekend/2026-12-28-dezomeshiki-2027/", "title": "横浜消防出初式2027", "start": "2027-01-10", "end": "2027-01-10", "dateLabel": "1月10日（日）10:00〜15:00", "area": "赤レンガ倉庫・新港", "note": "一斉放水は12:12と14:40" },
+    { "url": "/magazine/weekend/2026-12-28-okurayama-kanbaikai-2027/", "title": "第39回 大倉山観梅会", "start": "2027-02-20", "end": "2027-02-21", "dateLabel": "2月20日（土）・21日（日）10:00〜15:00", "area": "港北区・大倉山", "note": "" },
+    { "url": "/magazine/weekend/2026-12-24-pannofes-2027/", "title": "パンのフェス2027 in 横浜赤レンガ", "start": "2027-03-05", "end": "2027-03-07", "dateLabel": "3月5日（金）〜7日（日）", "area": "赤レンガ倉庫・新港", "note": "出店第1弾67店舗発表" }
+  ]
+}

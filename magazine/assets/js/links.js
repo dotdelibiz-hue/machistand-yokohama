@@ -32,20 +32,38 @@
 
   // 写真のクレジットは写真のそばに書いておき、表示はページのいちばん下にまとめる
   window.MSCredits = function () {
-    var foot = document.querySelector(".site-footer .wrap");
+    var foot = document.querySelector(".ft .wrap");
     if (!foot || !document.documentElement.classList.contains("js")) return;
     var seen = {}, out = [];
     document.querySelectorAll("main .img-credit").forEach(function (n) {
       if (n.closest("[hidden]")) return;
-      var h = n.innerHTML.replace(/^画像：/, "");
+      var h = n.innerHTML.trim().replace(/^画像：/, "").replace(/（プレスリリースより）/, "").replace(/>出典</, ">出典<");
       if (!seen[h]) { seen[h] = 1; out.push(h); }
     });
     var box = foot.querySelector(".foot-credit");
     if (!box) { box = document.createElement("p"); box.className = "foot-credit"; foot.appendChild(box); }
     box.hidden = !out.length;
-    box.innerHTML = "写真：" + out.join("／");
+    box.innerHTML = "画像：" + out.join("／");
   };
   window.MSCredits();
+
+  // 空の色は、横浜の朝・昼・夕で替わる。見出しの看板は、画面に入ったときに立つ
+  var h = (new Date().getUTCHours() + 9) % 24;
+  document.documentElement.setAttribute("data-t", h >= 5 && h < 10 ? "asa" : h >= 10 && h < 16 ? "hiru" : "yu");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("up"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8px" });
+    document.querySelectorAll(".hd, .bn, .areas").forEach(function (n) { io.observe(n); });
+  }
+
+  // 古いひな形の題字・フッターのまま足されたページは、いまのものに差し替える
+  var old = document.querySelector(".site-header");
+  if (old) fetch("/magazine/about/").then(function (r) { return r.text(); }).then(function (t) {
+    var d = new DOMParser().parseFromString(t, "text/html"), f = document.querySelector(".site-footer"), tab = document.querySelector(".tabbar");
+    d.querySelectorAll("[aria-current]").forEach(function (n) { n.removeAttribute("aria-current"); });
+    d.querySelectorAll(".ft [data-ext]").forEach(function (n) { if (!LINKS[n.getAttribute("data-ext")]) n.parentNode.remove(); });
+    old.replaceWith(d.querySelector(".hdr")); if (f) f.replaceWith(d.querySelector(".ft")); if (tab) tab.remove();
+    document.documentElement.classList.add("js"); window.MSCredits();
+  }).catch(function () { /* つながらなければ古い見た目のまま読める */ });
 })();
 
 /* サイト計測（中央ハブの「サイト計測」に載る分）。PVは D1、ヒートマップ・録画は Microsoft Clarity「Pavilitas 全サイト」。全ページが読み込むこのファイルに置く（記事を足しても漏れない）。 */

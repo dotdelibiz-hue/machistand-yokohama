@@ -1,11 +1,32 @@
 {
  "meta": {
-  "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/openclose.json。こちらの変更は他都市に入らない）。このファイルを差し替えるだけで、トップの速報欄と /magazine/open-close/ の一覧が更新される。運用ルールは docs/editorial-ops.md §開店・閉店速報。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。status=confirmed のものだけ画面に出る。unconfirmed（タレコミ段階・未確認）は画面に出さない。source=確認方法、sourceUrl=出典URL（画面に「出典」リンクとして出る）、checkedAt=確認日。secondary=true は二次情報（公式発表を未確認）で、画面に「二次情報」と出し、日付は「予定」表記にする。topBalance=true でトップの速報欄を開店・閉店交互に並べる。 写真：photo・photoKind・photoAlt・photoPos は events.json と同じ。プレス画像がある店はそれを使い、無い店は業種に近いイメージ画像（photoKind: \"image\"）を再利用し、画面に「※イメージ画像」を表示する。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。 2026-12-24 追記15で開店3件（一品香白楽店・もつ八横浜店・かっぱ寿司イオン三ツ境店、各社プレスリリース）を追加。 2026-12-25 追記20で開店1件（OWNDAYS コレットマーレ店、運営会社プレスリリース・公式店舗案内）を追加。ビークルファン 横浜BASE・らー麺土俵 鶴嶺峰 新店は開店日（12/24）到来のため planned=false に変更。",
+  "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/openclose.json。こちらの変更は他都市に入らない）。このファイルを差し替えるだけで、トップの速報欄と /magazine/open-close/ の一覧が更新される。運用ルールは docs/editorial-ops.md §開店・閉店速報。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。status=confirmed のものだけ画面に出る。unconfirmed（タレコミ段階・未確認）は画面に出さない。source=確認方法、sourceUrl=出典URL（画面に「出典」リンクとして出る）、checkedAt=確認日。secondary=true は二次情報（公式発表を未確認）で、画面に「二次情報」と出し、日付は「予定」表記にする。topBalance=true でトップの速報欄を開店・閉店交互に並べる。 写真：photo・photoKind・photoAlt・photoPos は events.json と同じ。プレス画像がある店はそれを使い、無い店は業種に近いイメージ画像（photoKind: \"image\"）を再利用し、画面に「※イメージ画像」を表示する。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。 2026-12-24 追記15で開店3件（一品香白楽店・もつ八横浜店・かっぱ寿司イオン三ツ境店、各社プレスリリース）を追加。 2026-12-25 追記20で開店1件（OWNDAYS コレットマーレ店、運営会社プレスリリース・公式店舗案内）を追加。ビークルファン 横浜BASE・らー麺土俵 鶴嶺峰 新店は開店日（12/24）到来のため planned=false に変更。 2026-12-27 追記24で開店予定1件（スガキヤ コーナン港北センター南店、運営会社プレスリリース）を追加。グリズキッチンは閉店日（12/25）到来のため planned=false に変更（確認方法は店頭掲示＝二次情報扱いではない）。デリフランスは二次情報かつ本日12/27閉店予定のため planned=true のまま。",
   "label": "2026年12月 第4週",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "topBalance": true
  },
  "items": [
+  {
+   "id": "oc-sugakiya-konan-kohoku",
+   "sample": false,
+   "type": "open",
+   "planned": true,
+   "status": "confirmed",
+   "name": "スガキヤ コーナン港北センター南店",
+   "genre": "ラーメン・ソフトクリーム",
+   "area": "都筑区茅ケ崎中央（コーナン港北センター南1F）",
+   "date": "2027-02-11",
+   "note": "2月11日（木・祝）10時オープン予定。神奈川3店舗目で、ホームセンター内のフードコートへの出店。メニュー・オープンキャンペーンの詳細は未発表。",
+   "source": "運営会社のプレスリリース（PR TIMES掲載）",
+   "sourceUrl": "https://gourmet.watch.impress.co.jp/docs/news/2168240.html",
+   "checkedAt": "2026-12-27",
+   "photoNote": "店頭（看板が読める正面・1:1）",
+   "photo": "/magazine/assets/img/thumbs/press/sugakiya-konan-kohoku.jpg",
+   "photoKind": "press",
+   "photoAlt": "スガキヤ4店舗オープンの案内ビジュアル（コーナン港北センター南店2027年2月11日オープン予定と店舗イメージ）",
+   "photoCredit": "画像：スガキコシステムズ株式会社（プレスリリースより）",
+   "photoSourceUrl": "https://gourmet.watch.impress.co.jp/docs/news/2168240.html"
+  },
   {
    "id": "oc-owndays-colettemare",
    "sample": false,
@@ -87,7 +108,8 @@
    "sourceUrl": "https://mantan-web.jp/prtimes/article/20261223prt00m200000498a.html",
    "checkedAt": "2026-12-24",
    "photoNote": "オープン記念商品（1:1）",
-   "photo": "/magazine/assets/img/thumbs/press/kappasushi-mitsukyo.jpg",
+   "photoFlyer": true,
+      "photo": "/magazine/assets/img/thumbs/press/kappasushi-mitsukyo.jpg",
    "photoKind": "press",
    "photoAlt": "かっぱ寿司 イオン三ツ境店 グランドオープン記念価格の案内（ミナミマグロ中とろ一貫110円など）",
    "photoCredit": "画像：カッパ・クリエイト株式会社（プレスリリースより）",
@@ -210,7 +232,7 @@
    "id": "oc-guris-kitchen-mitakedai",
    "sample": false,
    "type": "close",
-   "planned": true,
+   "planned": false,
    "status": "confirmed",
    "name": "グリズキッチン",
    "genre": "洋食・グラタン専門店",

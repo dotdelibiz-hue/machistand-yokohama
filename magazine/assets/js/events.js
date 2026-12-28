@@ -1,7 +1,7 @@
 /* まちスタンド横浜 — イベント描画（素のJS・依存なし）
  * data/events.json を読み込み、[data-events] 要素に描画する。
  *   data-events="weekend" … 日付別に全件＋フィルタ（今週末カレンダー）
- *   data-events="pick"    … pick=true のみ（トップの厳選）
+ *   data-events="top"     … 次の土日に行けるもの5件（トップ。upcoming.json も使う）
  * Event構造化データは sample=false のイベントのみ出力（meta.emitSampleSchema=true で検証用に出力）。
  * 実データの任意項目: url=出典（画面に「出典」リンク＋checkedAt=確認日）、officialUrl=公式サイト、
  *   dateText=日時の表記（会期もの・日ごとに時間が違うもの）、organizer=null（主催者が出典に明記なし→表示・構造化データとも出さない）。
@@ -69,15 +69,13 @@
       (it.photoSourceUrl ? '<a href="' + esc(it.photoSourceUrl) + '" target="_blank" rel="noopener">出典</a>' : "") + "</p>";
   }
 
-  // 写真のない催しは、AI画像ではなく図案（assets/img/zu/）で示す。photoKind が "image" の古いデータも図案に置き換える
-  // 中身で選べないときは、場所で選ぶ（赤レンガ倉庫・観覧車・三塔）
-  var ZU = [[/キッチンカー/, "kitchencar"], [/朝市|農家|野菜/, "asaichi"], [/クリスマス/, "tree"], [/イルミ|夜/, "light"], [/マルシェ|市場|商店街/, "marche"]];
-  var ZU_AREA = [[/赤レンガ/, "akarenga"], [/みなとみらい|桜木町|パシフィコ/, "kanran"], [/山下|日本大通り|大さん橋|関内|馬車道/, "santo"]];
+  // 写真のない催しは、AI画像ではなく図案（assets/img/zu/）で示す。まず中身で選び、選べなければ場所で選ぶ
+  var ZU = [[/キッチンカー/, "kitchencar"], [/朝市|農家|野菜/, "asaichi"], [/いちご/, "ichigo"], [/イルミ|夜|クリスマス/, "light"], [/マルシェ|市場|商店街|アート市/, "marche"],
+    [/赤レンガ|馬車道|新港/, "akarenga"], [/みなとみらい|パシフィコ|山下|大さん橋|日本大通り|関内/, "kanran"], [/桜木町|野毛/, "yokocho"], [/横浜駅/, "eki"], [/公園|三溪園|保土ケ谷|大倉山/, "park"]];
   function zu(ev) {
-    var t = (ev.tags || []).join(" ") + " " + ev.name, hit = "machi", at = ev.area + " " + ev.venue;
-    ZU_AREA.some(function (z) { if (z[0].test(at)) { hit = z[1]; return true; } return false; });
+    var t = [(ev.tags || []).join(" "), ev.name, ev.area, ev.venue].join(" "), hit = "kanran";
     ZU.some(function (z) { if (z[0].test(t)) { hit = z[1]; return true; } return false; });
-    return '<figure class="ph is-zu"><img src="/magazine/assets/img/zu/' + hit + '.svg" alt="" width="96" height="96" loading="lazy"></figure>';
+    return '<figure class="ph is-zu"><img src="/magazine/assets/img/zu/' + hit + '.svg" alt="" width="240" height="180" loading="lazy"></figure>';
   }
 
   // その日の時間。土日で時間が違うものや会期ものは data の hours（文字列か {"2026-12-27":"13:00〜17:00"}）に書く
@@ -92,54 +90,34 @@
     function multi(ev) { return ev.endDate.slice(0, 10) > ev.startDate.slice(0, 10) ? 1 : 0; }
     return events.filter(function (ev) { return on(ev, day); }).sort(function (a, b) { return multi(a) - multi(b) || mins(hoursOn(a, day)) - mins(hoursOn(b, day)); });
   }
-  function clock() { var d = new Date(Date.now() + 9 * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); }
 
-  // 今日（JST）と、立て看板に出す週末。データの週が過ぎたら次の土日に送る
+  // 今日（JST）と、次の週末（土日のあいだは、その週末）
   function today() { return new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); }
-  function weekend(meta, now) {
-    var a = meta.weekStart, b = meta.weekEnd;
-    if (b < now) {
-      var d = new Date(now + "T00:00Z"), add = (6 - d.getUTCDay() + 7) % 7;
-      if (d.getUTCDay() === 0) add = -1;
-      d.setUTCDate(d.getUTCDate() + add); a = d.toISOString().slice(0, 10);
-      d.setUTCDate(d.getUTCDate() + 1); b = d.toISOString().slice(0, 10);
-    }
-    return [a, b];
+  function weekend(now) {
+    var d = new Date(now + "T00:00Z"), w = d.getUTCDay();
+    d.setUTCDate(d.getUTCDate() + (w === 0 ? -1 : 6 - w)); var a = d.toISOString().slice(0, 10);
+    d.setUTCDate(d.getUTCDate() + 1); return [a, d.toISOString().slice(0, 10)];
   }
   function on(ev, day) { return ev.startDate.slice(0, 10) <= day && (ev.endDate || ev.startDate).slice(0, 10) >= day; }
-  // at = 今の時刻（分）。渡すと、今日もう終わった催しは後ろに下げる
-  function boardHTML(data, now, at) {
-    return weekend(data.meta, now).map(function (day) {
-      var p = parts(day), past = day < now, all = listOn(data.events || [], day), list = all;
-      if (day === now && at != null) {
-        var over = function (ev) { return mins(hoursOn(ev, day).split("〜")[1]) <= at ? 1 : 0; };
-        list = all.filter(function (ev) { return !over(ev); }); if (!list.length) list = all;
-      }
-      var n = '<a class="dayb-n" href="/magazine/weekend/?day=' + day + '"><span class="n"><b>' + p.d + "</b></span><span>" + WEEK[p.wd] + '</span><span class="visually-hidden">' + p.m + "月" + p.d + "日</span>" +
-        (past ? "" : all.length ? "<small>" + all.length + "件</small>" : "") + "</a>";
-      return '<li class="dayb' + (p.wd === 0 ? " is-sun" : "") + (past ? " is-past" : "") + '">' + n + (past ? "<p>終了</p>" : "<ul>" +
-        (list.slice(0, 3).map(function (ev) {
-          var h = hoursOn(ev, day);
-          return '<li><a href="/magazine/weekend/#' + esc(ev.id) + '"><small>' + (h ? "<b>" + esc(h) + "</b> " : "") + esc(ev.area) + "</small><b>" + esc(ev.name) + "</b></a></li>";
-        }).join("") || '<li><a href="/magazine/weekend/"><b>木曜の更新で並びます</b></a></li>') + "</ul>") + "</li>";
+  function weekLabel(now) { var a = parts(weekend(now)[0]), b = parts(weekend(now)[1]); return a.m + "月" + a.d + "日（土）・" + (b.m === a.m ? "" : b.m + "月") + b.d + "日（日）"; }
+
+  // 「今週末のイベント」：events.json（今週末カレンダー）と upcoming.json（紹介した記事の開催日）から、次の土日に開いているものを集める。
+  // photos = {記事のURL: 画像のパス}。会期の短いものを先に出す
+  function weekendList(data, up, now, photos, max) {
+    var days = weekend(now).filter(function (d) { return d >= now; }), seen = {};
+    var list = (data.events || []).filter(function (ev) { return !ev.sample; }).map(function (ev) {
+      return { name: ev.name, area: ev.area, s: ev.startDate.slice(0, 10), e: ev.endDate.slice(0, 10), url: "/magazine/weekend/#" + ev.id, pic: ev.photo && ev.photoKind !== "image" ? photoFigure(ev, "ph") : zu(ev),
+        time: function (d) { return hoursOn(ev, d) || ""; } };
+    }).concat(((up && up.items) || []).map(function (u) {
+      var src = photos && photos[u.url];
+      return { name: u.title, area: u.area, s: u.start, e: u.end || "9999-12-31", url: u.url, pic: src ? '<figure class="ph photo"><img src="' + esc(src) + '" alt="" width="240" height="180" loading="lazy" decoding="async"></figure>' : zu({ name: u.title, area: u.area }),
+        time: function () { return u.dateLabel.replace(/\d{4}年/g, "").replace(/（[月火水木金土日](・祝)?）/g, ""); } };
+    })).filter(function (x) { x.on = days.filter(function (d) { return x.s <= d && x.e >= d; }); if (!x.on.length || seen[x.name]) return false; return (seen[x.name] = 1); });
+    list.sort(function (a, b) { return (Date.parse(a.e) - Date.parse(a.s)) - (Date.parse(b.e) - Date.parse(b.s)) || (a.s < b.s ? -1 : a.s > b.s ? 1 : 0); });
+    return list.slice(0, max || 99).map(function (x) {
+      var d = x.on[0], tag = d === now ? "きょう" : x.on.length > 1 ? "土・日" : WEEK[parts(d).wd] + "曜";
+      return '<li><a href="' + esc(x.url) + '">' + x.pic + '<span class="tx"><span class="when"><i>' + tag + "</i>" + esc(x.time(d)) + "</span><b>" + esc(x.name) + '</b><span class="area">' + esc(x.area) + "</span></span></a></li>";
     }).join("");
-  }
-  // 看板の下のボタン。日曜は、看板に載りきらない件数を出す
-  function moreText(data, now, at) {
-    var w = weekend(data.meta, now), n = listOn(data.events || [], w[1]).filter(function (ev) { return mins(hoursOn(ev, w[1]).split("〜")[1]) > at; }).length - 3;
-    return w[1] === now && n > 0 ? parts(now).d + "日はほかに" + n + "件。ぜんぶ見る" : "土日の予定を、ぜんぶ見る";
-  }
-  // 「迷ったら、この1本。」：pick の先頭を大きく、残りは小さく。hook＝その場所でしか言えない事実を1つ
-  function pickHTML(data, now) {
-    var w = weekend(data.meta, now), day = w[0] < now ? w[1] : w[0];
-    return (data.events || []).filter(function (ev) { return ev.pick && ev.endDate.slice(0, 10) >= now; })
-      .sort(function (a, b) { return (+a.pick === 1 && a.pick !== true ? 0 : 1) - (+b.pick === 1 && b.pick !== true ? 0 : 1); }).slice(0, 3)
-      .map(function (ev, i) {
-        var d = on(ev, day) ? day : ev.startDate.slice(0, 10), p = parts(d), h = hoursOn(ev, d);
-        return '<li class="' + (i ? "" : "is-top") + '"><a href="/magazine/weekend/#' + esc(ev.id) + '">' + (ev.photo && ev.photoKind !== "image" ? photoFigure(ev, "ph") : zu(ev)) +
-          "<div>" + (ev.hook ? "<h3>" + esc(ev.hook) + "</h3><p><b>" + esc(ev.name) + "</b></p>" : "<h3>" + esc(ev.name) + "</h3>") +
-          "<p>" + p.d + "日（" + WEEK[p.wd] + "）" + esc(h) + "　" + esc(ev.area) + "</p></div></a>" + pressCredit(ev) + "</li>";
-      }).join("");
   }
 
   function card(ev, meta, day) {
@@ -265,6 +243,12 @@
 
   // 今週末カレンダーの一覧HTML（日付ごとの section）。ブラウザの描画と、ビルド時の静的HTML書き出し
   // （tools/static-lists.mjs → weekend/index.html の <!-- static:events --> 区間）の両方で使う＝JSなしでも同じ一覧が見える
+  // カレンダーの週が過ぎたら、次の更新までは紹介した記事から次の土日のものを出す
+  function past(data, now) { return data.meta.weekEnd < now; }
+  function nextHTML(data, up, now) {
+    var l = weekendList(data, up, now);
+    return l && '<section class="day"><h2 class="day-h"><span class="t">' + weekLabel(now) + 'に行ける催し</span></h2><ul class="evs">' + l + "</ul></section>";
+  }
   function weekendHTML(data) {
     var by = byDate(data.events || [], data.meta);
     var html = "";
@@ -278,7 +262,11 @@
   }
 
   // 今週末ページ：日付とタグで絞る。日付は「その日に開いているか」で選ぶ（土日両方の催しは日曜にも出る）
-  function renderWeekend(el, data) {
+  function renderWeekend(el, data, up) {
+    if (past(data, today())) {
+      var next = nextHTML(data, up, today());
+      if (next) { el.innerHTML = next; document.querySelectorAll("[data-days],[data-filters],[data-count]").forEach(function (n) { n.hidden = true; }); return; }
+    }
     var evs = data.events || [], meta = data.meta, fbox = document.querySelector("[data-filters]"), dbox = document.querySelector("[data-days]"), count = document.querySelector("[data-count]");
     var q = {}, days = [meta.weekStart, meta.weekEnd], now = today(), day = "", tag = "";
     try { var u = new URLSearchParams(location.search); q = { day: u.get("day"), tag: u.get("tag") }; } catch (e) { /* 古い端末は全件表示 */ }
@@ -318,19 +306,15 @@
     draw();
   }
 
-  // 同じ中身なら書き換えない（立ち終わった数字がもう一度立たないように）
-  function swap(el, html) { var t = document.createElement("div"); t.innerHTML = html; if (t.innerHTML !== el.innerHTML.replace(/<!--.*?-->/g, "").trim()) el.innerHTML = html; }
-  function renderBoard(el, data) {
-    swap(el, boardHTML(data, today(), clock()));
-    var m = document.querySelector(".board-more a"); if (m) m.textContent = moreText(data, today(), clock());
-  }
-  function renderPick(el, data) {
-    swap(el, pickHTML(data, today()));
-    var n = el.children.length, sec = el.closest("section"); if (sec) sec.hidden = !n;   // 週末が過ぎたら次の更新まで欄ごとしまう
+  // トップの「今週末のイベント」。写真は、同じページの新着一覧にある記事の写真を使う
+  function renderTop(el, data, up) {
+    var ph = {}; document.querySelectorAll(".news a[href]").forEach(function (a) { var i = a.querySelector("img"); if (i) ph[a.getAttribute("href")] = i.getAttribute("src"); });
+    var h = weekendList(data, up, today(), ph, 5), t = document.createElement("ul"); t.innerHTML = h;
+    if (h && t.innerHTML !== el.innerHTML.replace(/<!--.*?-->/g, "").trim()) el.innerHTML = h;
   }
 
   function fillMeta(data) {
-    document.querySelectorAll("[data-week-label]").forEach(function (n) { n.textContent = (data.meta && data.meta.weekLabel) || ""; });
+    document.querySelectorAll("[data-week-label]").forEach(function (n) { n.textContent = past(data, today()) ? weekLabel(today()) : data.meta.weekLabel; });
     document.querySelectorAll("[data-updated]").forEach(function (n) { n.textContent = (data.meta && data.meta.updated) || ""; });
   }
 
@@ -353,21 +337,21 @@
     var load = (typeof window !== "undefined" && window.MS_EVENTS_DATA)
       ? Promise.resolve(window.MS_EVENTS_DATA)   // preview.html（単体ファイル）ではデータを埋め込み済み
       : fetch(DATA_URL, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-    load
-      .then(function (data) {
+    var next = fetch("/magazine/data/upcoming.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([load, next])
+      .then(function (r) {
+        var data = r[0];
         fillMeta(data);
         targets.forEach(function (el) {
-          if (el.getAttribute("data-events") === "weekend") { renderWeekend(el, data); injectLD(data); }
-          else if (el.getAttribute("data-events") === "board") renderBoard(el, data);
-          else renderPick(el, data);
+          if (el.getAttribute("data-events") === "weekend") { renderWeekend(el, data, r[1]); injectLD(data); } else renderTop(el, data, r[1]);
         });
         if (window.MSCredits) window.MSCredits();
         var h = location.hash && document.getElementById(location.hash.slice(1)); if (h) { h.scrollIntoView(); h.classList.add("is-here"); }
       })
       .catch(function () {
-        targets.forEach(function (el) { if (!el.querySelector(".ev, .dayb")) el.innerHTML = '<p class="notice">イベント情報を読み込めませんでした。時間をおいて再読み込みしてください。</p>'; });
+        targets.forEach(function (el) { if (!el.querySelector("li")) el.innerHTML = '<p class="notice">イベント情報を読み込めませんでした。時間をおいて再読み込みしてください。</p>'; });
       });
   }
 
-  return { init: init, buildEventGraph: buildEventGraph, eventLD: eventLD, parts: parts, card: card, boardHTML: boardHTML, pickHTML: pickHTML, weekendHTML: weekendHTML };
+  return { init: init, buildEventGraph: buildEventGraph, eventLD: eventLD, parts: parts, card: card, weekendHTML: weekendHTML, weekendList: weekendList, weekLabel: weekLabel, nextHTML: nextHTML, past: past };
 });
