@@ -39,7 +39,12 @@
       "photoAlt": "リアル脱出ゲーム『終わらないクリスマスからの脱出』のキービジュアル（クリスマスツリーとサンタクロースの後ろ姿）",
       "photoPos": "op-t",
       "photoCredit": "画像：株式会社SCRAP（プレスリリースより）",
-      "photoSourceUrl": "https://news.infoseek.co.jp/article/atpress_653179/"
+      "photoSourceUrl": "https://news.infoseek.co.jp/article/atpress_653179/",
+      "hook": "謎解きの隣に、キッチンカー11店。",
+      "hours": {
+        "2026-12-26": "10:30〜21:00",
+        "2026-12-27": "10:30〜19:30"
+      }
     },
     {
       "id": "riverside-ebiimo-marche",
@@ -63,15 +68,12 @@
       "checkedAt": "2026-12-22",
       "organizer": null,
       "photoNote": "海老芋と冬野菜が並ぶ売り場（4:3）",
-      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
-      "photoKind": "image",
-      "photoAlt": "冬野菜が並ぶマルシェの売り場",
-      "photoPos": "op-bl"
+      "hook": "主役は、磐田の海老芋。"
     },
     {
       "id": "gumyoji-hashi-ichiba",
       "sample": false,
-      "pick": true,
+      "pick": 1,
       "name": "橋の上の、弘明寺市場",
       "startDate": "2026-12-26T13:00:00+09:00",
       "endDate": "2026-12-27T17:00:00+09:00",
@@ -90,10 +92,8 @@
       "checkedAt": "2026-12-22",
       "organizer": null,
       "photoNote": "橋の上に並ぶ出店と商店街のアーケード（4:3）",
-      "photo": "/magazine/assets/img/thumbs/kitchen-car-festival.webp",
-      "photoKind": "image",
-      "photoAlt": "キッチンカーが並ぶフードイベントの様子",
-      "photoPos": "op-r"
+      "hook": "橋の上に立つ、今年最後の市。",
+      "hours": "13:00〜17:00"
     },
     {
       "id": "minatomirai-farmers-asaichi",
@@ -116,10 +116,7 @@
       "checkedAt": "2026-12-22",
       "organizer": null,
       "photoNote": "朝市の売り場と買い物客の手元（4:3）",
-      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
-      "photoKind": "image",
-      "photoAlt": "冬野菜が並ぶマルシェの売り場",
-      "photoPos": "op-r"
+      "hook": "日曜の朝、90分だけ。"
     },
     {
       "id": "chubu-shimin-asaichi-hodogaya",
@@ -142,10 +139,7 @@
       "checkedAt": "2026-12-22",
       "organizer": null,
       "photoNote": "噴水広場の朝市の様子（4:3）",
-      "photo": "/magazine/assets/img/thumbs/winter-marche.webp",
-      "photoKind": "image",
-      "photoAlt": "冬野菜が並ぶマルシェの売り場",
-      "photoPos": "op-t"
+      "hook": "噴水の前、売り切れるまで。"
     },
     {
       "id": "yorunoyo-2026",
@@ -173,7 +167,9 @@
       "photoKind": "press",
       "photoAlt": "ヨルノヨの夜景演出：夜のビル街を背に、階段状の広場一面に色とりどりの光の映像が投影されている",
       "photoCredit": "画像：THE YOKOHAMA ILLUMINATION・ヨルノヨ実行委員会（プレスリリースより）",
-      "photoSourceUrl": "https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT000009A000190230"
+      "photoSourceUrl": "https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT000009A000190230",
+      "hook": "夜の港へ。5時から、無料。",
+      "hours": "17:00〜21:05"
     },
     {
       "id": "christmas-market-akarenga",
