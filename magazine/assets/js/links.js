@@ -7,7 +7,7 @@
     line: null,       // LINE公式アカウントの友だち追加URL（例: https://lin.ee/xxxx）。入れると全ページにLINEの案内が戻る
     form: null,       // 出店申込フォームURL
     instagram: null,  // Instagram公式アカウントURL
-    tips: "mailto:biz@pavilitas.co.jp?subject=" + encodeURIComponent("まちスタンド横浜への情報提供")
+    tips: "mailto:biz@pavilitas.co.jp?subject=" + encodeURIComponent("まちスタイル横浜への情報提供")
   };
   document.querySelectorAll("a[data-ext]").forEach(function (a) {
     var key = a.getAttribute("data-ext"), url = LINKS[key];

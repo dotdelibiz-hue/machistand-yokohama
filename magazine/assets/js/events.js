@@ -1,4 +1,4 @@
-/* まちスタンド横浜 — イベント描画（素のJS・依存なし）
+/* まちスタイル横浜 — イベント描画（素のJS・依存なし）
  * data/events.json を読み込み、[data-events] 要素に描画する。
  *   data-events="weekend" … 日付別に全件＋フィルタ（今週末カレンダー）
  *   data-events="top"     … 次の土日に行けるもの5件（トップ。upcoming.json も使う）
@@ -134,7 +134,7 @@
     var org = "";
     if (ev.organizer) {
       org = ev.organizer.isOperator
-        ? '<p class="org"><strong>主催：' + esc(ev.organizer.name) + "</strong>（当メディア「まちスタンド横浜」の運営会社です）</p>"
+        ? '<p class="org"><strong>主催：' + esc(ev.organizer.name) + "</strong>（当メディア「まちスタイル横浜」の運営会社です）</p>"
         : '<p class="org">主催：' + esc(ev.organizer.name) + "</p>";
     }
     var link;
