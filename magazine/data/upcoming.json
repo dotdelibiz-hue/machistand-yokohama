@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "note": "週末カレンダー下部「これからの横浜イベント」の元データ（横浜版専用）。掲載済みの実記事（weekend/配下）だけを載せ、日付・場所は各記事の出典どおり。end を過ぎた項目はビルド時に自動で非表示（end=null は通年・終了日未定）。"
   },
   "items": [
@@ -16,6 +16,12 @@
     { "url": "/magazine/weekend/2026-12-27-kannai-ekichika-art/", "title": "関内駅チカアート市（ハンドメイドマルシェ）", "start": "2027-01-07", "end": "2027-01-10", "dateLabel": "1月7日（木）〜10日（日）", "area": "関内", "note": "入場無料" },
     { "url": "/magazine/weekend/2026-12-25-newoman-new-ennichi/", "title": "ヨコハマ ニュー縁日〜福を集める3日間〜", "start": "2027-01-09", "end": "2027-01-11", "dateLabel": "1月9日（土）〜11日（月・祝）", "area": "横浜駅・ニュウマン横浜", "note": "入場無料、落語・書道は事前予約制" },
     { "url": "/magazine/weekend/2026-12-28-dezomeshiki-2027/", "title": "横浜消防出初式2027", "start": "2027-01-10", "end": "2027-01-10", "dateLabel": "1月10日（日）10:00〜15:00", "area": "赤レンガ倉庫・新港", "note": "一斉放水は12:12と14:40" },
+    { "url": "/magazine/weekend/2026-12-29-yokohama-grits-harbour-day/", "title": "横浜GRITS「横濱ハーバーDAY」（東北フリーブレイズ戦）", "start": "2027-01-10", "end": "2027-01-10", "dateLabel": "1月10日（日）14:00試合開始", "area": "新横浜・KOSE新横浜スケートセンター", "note": "来場先着1,000名にハーバー・限定パッケージ発売" },
+    { "url": "/magazine/weekend/2026-12-29-dondoyaki-uminokoen-2027/", "title": "どんど焼き2027（海の公園）", "start": "2027-01-16", "end": "2027-01-16", "dateLabel": "1月16日（土）10:00〜15:00", "area": "金沢区・海の公園", "note": "火入れは13時、正月飾りの受付は12:30まで" },
+    { "url": "/magazine/weekend/2026-12-28-nabegoya-2027/", "title": "酒処 鍋小屋2027", "start": "2027-01-16", "end": "2027-01-31", "dateLabel": "1月16日（土）〜31日（日）", "area": "赤レンガ倉庫・新港", "note": "入場無料" },
+    { "url": "/magazine/weekend/2026-12-28-yoxo-festival-2027/", "title": "YOXO FESTIVAL 2027", "start": "2027-01-23", "end": "2027-01-24", "dateLabel": "1月23日（土）・24日（日）", "area": "みなとみらい", "note": "入場無料、17会場" },
+    { "url": "/magazine/weekend/2026-12-28-strawberry-festival-2027/", "title": "横浜ストロベリーフェスティバル2027", "start": "2027-02-04", "end": "2027-02-28", "dateLabel": "2月4日（木）〜28日（日）", "area": "赤レンガ倉庫・新港", "note": "入場500円、土日祝の先行入場券抽選は1月4日正午まで" },
+    { "url": "/magazine/weekend/2026-12-28-chinatown-shunsetsu-2027/", "title": "横浜中華街の春節2027・春節燈花", "start": "2027-02-06", "end": "2027-02-24", "dateLabel": "春節は2月6日（土）、春節燈花は2月24日まで", "area": "中区・横浜中華街", "note": "燈花は毎日16〜23時" },
     { "url": "/magazine/weekend/2026-12-28-okurayama-kanbaikai-2027/", "title": "第39回 大倉山観梅会", "start": "2027-02-20", "end": "2027-02-21", "dateLabel": "2月20日（土）・21日（日）10:00〜15:00", "area": "港北区・大倉山", "note": "" },
     { "url": "/magazine/weekend/2026-12-24-pannofes-2027/", "title": "パンのフェス2027 in 横浜赤レンガ", "start": "2027-03-05", "end": "2027-03-07", "dateLabel": "3月5日（金）〜7日（日）", "area": "赤レンガ倉庫・新港", "note": "出店第1弾67店舗発表" }
   ]
