@@ -1,11 +1,33 @@
 {
  "meta": {
-  "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/openclose.json。こちらの変更は他都市に入らない）。このファイルを差し替えるだけで、トップの速報欄と /magazine/open-close/ の一覧が更新される。運用ルールは docs/editorial-ops.md §開店・閉店速報。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。status=confirmed のものだけ画面に出る。unconfirmed（タレコミ段階・未確認）は画面に出さない。source=確認方法、sourceUrl=出典URL（画面に「出典」リンクとして出る）、checkedAt=確認日。secondary=true は二次情報（公式発表を未確認）で、画面に「二次情報」と出し、日付は「予定」表記にする。topBalance=true でトップの速報欄を開店・閉店交互に並べる。 写真：photo・photoKind・photoAlt・photoPos は events.json と同じ。プレス画像がある店はそれを使い、無い店は業種に近いイメージ画像（photoKind: \"image\"）を再利用し、画面に「※イメージ画像」を表示する。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。 2026-12-24 追記15で開店3件（一品香白楽店・もつ八横浜店・かっぱ寿司イオン三ツ境店、各社プレスリリース）を追加。 2026-12-25 追記20で開店1件（OWNDAYS コレットマーレ店、運営会社プレスリリース・公式店舗案内）を追加。ビークルファン 横浜BASE・らー麺土俵 鶴嶺峰 新店は開店日（12/24）到来のため planned=false に変更。 2026-12-27 追記24で開店予定1件（スガキヤ コーナン港北センター南店、運営会社プレスリリース）を追加。グリズキッチンは閉店日（12/25）到来のため planned=false に変更（確認方法は店頭掲示＝二次情報扱いではない）。デリフランスは二次情報かつ本日12/27閉店予定のため planned=true のまま。 2026-12-29 追記31で開店予定1件（ジェリーの謎解きルーム 横浜店、店舗公式サイトのお知らせ）を追加（写真なし＝図案。文字カードは記事とトップ新着のみ）。もつ八横浜店はプレオープン開始日（12/28）到来のため planned=false に変更。デリフランスは公式確認が取れていないため planned=true のまま。",
+  "_readme": "横浜版専用の実データ（他都市版の雛形は cities/template/magazine/data/openclose.json。こちらの変更は他都市に入らない）。このファイルを差し替えるだけで、トップの速報欄と /magazine/open-close/ の一覧が更新される。運用ルールは docs/editorial-ops.md §開店・閉店速報。素材は docs/real-data-2026-12-22.md（2026-12-22確認）。status=confirmed のものだけ画面に出る。unconfirmed（タレコミ段階・未確認）は画面に出さない。source=確認方法、sourceUrl=出典URL（画面に「出典」リンクとして出る）、checkedAt=確認日。secondary=true は二次情報（公式発表を未確認）で、画面に「二次情報」と出し、日付は「予定」表記にする。topBalance=true でトップの速報欄を開店・閉店交互に並べる。 写真：photo・photoKind・photoAlt・photoPos は events.json と同じ。プレス画像がある店はそれを使い、無い店は業種に近いイメージ画像（photoKind: \"image\"）を再利用し、画面に「※イメージ画像」を表示する。 プレス画像（2026-12-22 追記10）：photoKind: \"press\" はプレスリリースの写真・キービジュアル（assets/img/thumbs/press/）。photoCredit（「画像：提供元（プレスリリースより）」）と photoSourceUrl（出典）が必須で、画面に表示する。素材と出典は docs/press-images-2026-12-22.md。 2026-12-24 追記15で開店3件（一品香白楽店・もつ八横浜店・かっぱ寿司イオン三ツ境店、各社プレスリリース）を追加。 2026-12-25 追記20で開店1件（OWNDAYS コレットマーレ店、運営会社プレスリリース・公式店舗案内）を追加。ビークルファン 横浜BASE・らー麺土俵 鶴嶺峰 新店は開店日（12/24）到来のため planned=false に変更。 2026-12-27 追記24で開店予定1件（スガキヤ コーナン港北センター南店、運営会社プレスリリース）を追加。グリズキッチンは閉店日（12/25）到来のため planned=false に変更（確認方法は店頭掲示＝二次情報扱いではない）。デリフランスは二次情報かつ本日12/27閉店予定のため planned=true のまま。 2026-12-29 追記31で開店予定1件（ジェリーの謎解きルーム 横浜店、店舗公式サイトのお知らせ）を追加（写真なし＝図案。文字カードは記事とトップ新着のみ）。もつ八横浜店はプレオープン開始日（12/28）到来のため planned=false に変更。デリフランスは公式確認が取れていないため planned=true のまま。 2026-12-30 追記34・35で開店1件（STUDIO IVY 戸塚店、運営会社プレスリリース）を追加。鳥よし（市が尾）は閉店日（12/29）到来のため planned=false に変更（グリズキッチン・もつ八と同じ扱い）。デリフランスは公式確認が取れていない二次情報のため planned=true のまま。",
   "label": "2026年12月 第4週",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "topBalance": true
  },
  "items": [
+  {
+   "id": "oc-studio-ivy-totsuka",
+   "sample": false,
+   "type": "open",
+   "planned": false,
+   "status": "confirmed",
+   "name": "STUDIO IVY 戸塚店",
+   "genre": "パーソナルマシンピラティス",
+   "area": "戸塚区上倉田町（戸塚駅徒歩3分）",
+   "date": "2026-12-15",
+   "note": "パーソナルマシンピラティス「STUDIO IVY PILATES」の国内157店舗目、フランチャイズ店舗として12月15日（火）オープン。完全マンツーマンで、プラン内で全国のSTUDIO IVY店舗を利用できる。料金・営業時間は店舗サイトで確認を。",
+   "source": "運営会社のプレスリリース（PR TIMES掲載）",
+   "sourceUrl": "https://ure.pia.co.jp/articles/-/3638630",
+   "checkedAt": "2026-12-30",
+   "photoNote": "店頭（看板が読める正面・1:1）",
+   "photo": "/magazine/assets/img/thumbs/press/studio-ivy-totsuka.jpg",
+   "photoKind": "press",
+   "photoAlt": "STUDIO IVY PILATES 戸塚店のオープン告知キービジュアル（戸塚店 NEW OPEN 2026.12.15の文字と、リフォーマーでレッスンを受ける女性）",
+   "photoCredit": "画像：株式会社KRM（プレスリリースより）",
+   "photoSourceUrl": "https://ure.pia.co.jp/articles/-/3638630",
+   "fact": "戸塚駅から徒歩3分"
+  },
   {
    "id": "oc-jellyroom-yokohama",
    "sample": false,
@@ -283,7 +305,7 @@
    "id": "oc-toriyoshi-ichigao",
    "sample": false,
    "type": "close",
-   "planned": true,
+   "planned": false,
    "status": "confirmed",
    "name": "鳥よし（市が尾）",
    "genre": "焼き鳥",
