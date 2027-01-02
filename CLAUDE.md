@@ -13,3 +13,11 @@ TSVはヘッダーなし。列順はスラッグ、地域名、スポット1、�
 ## 次の作業
 
 地域別のイベント・開閉店記事は未入稿。公式告知で日程・会場・出典を確認して掲載する。現状は同一ホストのサブディレクトリ構成。独自ドメインや地域別計測は未設定。本番への反映はブランチをレビューしてから行う。
+
+## 地域別ドメインへの移行状況
+
+横浜配下の /regions/ 版は本番公開済み。正式な希望URLは湘南版が fujisawa.pavilitas.co.jp、他18版が areas.tsv の slug + .pavilitas.co.jp。横浜本体の CNAME は横浜専用。
+
+python3 regions/build.py の後、python3 regions/export.py /tmp/regional-sites を実行。ホスト名別ディレクトリに index.html・CSS・画像・CNAME を含む配信用ファイルができる。各ディレクトリを対応するホストの公開ルートとして配信する。
+
+地域別ホストは未公開。GitHub連携が createRepository を拒否したため個別Pagesサイトは作成できていない。DNS管理接続も未確認。次の担当者はホスティング設定とDNS編集権限を確認し、各ホストの登録・DNS・HTTPS設定後に地域名とCSSの配信を検証する。地域一覧リンクは各ホストの開通後に切り替える。
